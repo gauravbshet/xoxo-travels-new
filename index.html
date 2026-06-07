@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOXO — Luxury Travel Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="closeMobile()">Home</a>
+  <a href="#packages" onclick="closeMobile()">Packages</a>
+  <a href="flights.html" onclick="closeMobile()">Flight Search</a>
+  <a href="flights.html#price-tracker" onclick="closeMobile()">Price Tracker</a>
+  <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+  <a href="#why" onclick="closeMobile()">About</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="flights.html">Flight Search</a></li>
+    <li><a href="flights.html#price-tracker">Price Tracker</a></li>
+    <li><a href="partners.html">Partner Hub</a></li>
+    <li><a href="#why">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
+    <button class="btn-outline">Sign In</button>
+    <button class="btn-gold">Get Started</button>
+  </div>
+  <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Luxury Travel Redefined</span></div>
+    <h1>Explore<br>the <em>World</em><br>with us</h1>
+    <p class="hero-desc">Handcrafted journeys to the world's most extraordinary places. Every detail considered, every moment curated — just for you.</p>
+    <div class="hero-ctas">
+      <a href="#packages" style="text-decoration:none"><button class="cta-primary hoverable">Explore Packages <span>→</span></button></a>
+      <a href="flights.html" style="text-decoration:none"><button class="cta-secondary hoverable">Search Flights</button></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-n">500+</div><div class="stat-l">Destinations</div></div>
+      <div class="stat-item"><div class="stat-n">50K+</div><div class="stat-l">Travelers</div></div>
+      <div class="stat-item"><div class="stat-n">4.9★</div><div class="stat-l">Avg Rating</div></div>
+      <div class="stat-item"><div class="stat-n">24/7</div><div class="stat-l">Concierge</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img-main" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=90" alt="Bali travel">
+    <div class="hero-img-overlay"></div>
+    <div class="hero-float-card hoverable">
+      <div class="hfc-label">Next Departure</div>
+      <div class="hfc-dest">Bali, Indonesia</div>
+      <div class="hfc-meta">✈ 14 seats remaining</div>
+    </div>
+    <div class="hero-float-card2 hoverable">
+      <div class="hfc2-label">Traveler Rating</div>
+      <div class="hfc2-val">4.9 / 5.0</div>
+      <div class="hfc2-sub">50,000+ happy guests</div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-track"></div>Scroll</div>
+</div>
+
+<!-- SEARCH WIDGET -->
+<div class="search-wrap" id="flight-search-dashboard">
+  <div class="search-card reveal">
+    <div class="search-tabs">
+      <button class="stab active" onclick="location.href='flights.html'">Flights</button>
+      <button class="stab" onclick="location.href='buses.html'">Buses</button>
+      <button class="stab" onclick="location.href='trains.html'">Trains</button>
+      <button class="stab" onclick="location.href='hotels.html'">Hotels</button>
+      <button class="stab" onclick="location.href='explore.html'">Explore Guides</button>
+      <button class="stab" onclick="location.href='#packages'">Packages</button>
+    </div>
+    
+    <!-- Quick redirect message or mini-form -->
+    <div class="sform active" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 20px 0; text-align:center;">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--ink); margin-bottom:8px;">Plan Your Custom Booking</h3>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:20px; max-width:500px;">Compare and book flights, buses, trains, hotels, and explore custom travel guides instantly.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-gold hoverable" onclick="location.href='flights.html'">Search Flights</button>
+        <button class="btn-outline hoverable" onclick="location.href='hotels.html'">Book Hotels</button>
+        <button class="btn-outline hoverable" onclick="location.href='buses.html'">Book Buses & Trains</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CURATED PACKAGES -->
+<section id="packages">
+  <div class="sec-hdr reveal">
+    <div>
+      <div class="sec-eyebrow">Our Offerings</div>
+      <h2 class="sec-head">Curated<br>Travel Packages</h2>
+      <p class="sec-sub">Handpicked itineraries with every detail arranged — flights, hotels, and memorable experiences included.</p>
+    </div>
+    <a href="#" class="link-arrow hoverable">View all packages →</a>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card reveal hoverable">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700&q=80" alt="Bali">
+        <div class="pkg-badge badge-gold">Hot Deal</div>
+        <button class="pkg-save hoverable">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-loc">Bali, Indonesia</div>
+        <div class="pkg-title">Tropical Bliss & Temple Trails</div>
+        <div class="pkg-chips"><span class="chip">7 nights</span><span class="chip">Flight incl.</span><span class="chip">4★ resort</span><span class="chip">4.9 ★</span></div>
+        <div class="pkg-foot">
+          <div><div class="pkg-price-sm">From</div><div class="pkg-price-big">$1,299</div><div class="pkg-price-sm">per person</div></div>
+          <button class="pkg-book hoverable" onclick="openBooking('Bali Package', 1299)">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pkg-card reveal reveal-delay-1 hoverable">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=700&q=80" alt="Paris">
+        <div class="pkg-badge badge-dark">New</div>
+        <button class="pkg-save hoverable">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-loc">Paris, France</div>
+        <div class="pkg-title">City of Light — Romance Escape</div>
+        <div class="pkg-chips"><span class="chip">5 nights</span><span class="chip">Flight incl.</span><span class="chip">5★ hotel</span><span class="chip">4.8 ★</span></div>
+        <div class="pkg-foot">
+          <div><div class="pkg-price-sm">From</div><div class="pkg-price-big">$1,849</div><div class="pkg-price-sm">per person</div></div>
+          <button class="pkg-book hoverable" onclick="openBooking('Paris Escape', 1849)">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pkg-card reveal reveal-delay-2 hoverable">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700&q=80" alt="Tokyo">
+        <div class="pkg-badge badge-rose">20% Off</div>
+        <button class="pkg-save hoverable">♡</button>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-loc">Tokyo, Japan</div>
+        <div class="pkg-title">Neon Nights & Ancient Shrines</div>
+        <div class="pkg-chips"><span class="chip">10 nights</span><span class="chip">Flight incl.</span><span class="chip">Boutique hotel</span><span class="chip">5.0 ★</span></div>
+        <div class="pkg-foot">
+          <div><div class="pkg-price-sm">From</div><div class="pkg-price-big">$2,199</div><div class="pkg-price-sm">per person</div></div>
+          <button class="pkg-book hoverable" onclick="openBooking('Tokyo Tour', 2199)">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS & COUPONS CENTER -->
+<section id="offers-center" style="background:var(--cream2);padding:64px 5vw">
+  <div class="sec-hdr reveal">
+    <div>
+      <div class="sec-eyebrow">Exclusive Offers</div>
+      <h2 class="sec-head">Save Big with <em>Promo Codes</em></h2>
+      <p class="sec-sub">Apply coupons during checkout to receive direct discount reductions on your flights, buses, and hotels bookings.</p>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px;margin-top:20px">
+    <!-- Flight code -->
+    <div style="background:var(--white);border:1px dashed var(--gold);padding:24px;border-radius:4px;display:flex;justify-content:space-between;align-items:center" class="hoverable">
+      <div>
+        <span style="font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:1px">Flight Booking Promo</span>
+        <div style="font-size:22px;font-weight:700;color:var(--ink);margin:4px 0">15% off Flight Tickets</div>
+        <div style="font-size:11px;color:var(--gold)">Use code on flight checkout</div>
+      </div>
+      <button class="btn-gold hoverable" onclick="copyPromoCode('XOXOFLY', this)" style="padding:6px 12px;font-size:12px">Copy XOXOFLY</button>
+    </div>
+    <!-- Hotel code -->
+    <div style="background:var(--white);border:1px dashed var(--gold);padding:24px;border-radius:4px;display:flex;justify-content:space-between;align-items:center" class="hoverable">
+      <div>
+        <span style="font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:1px">Hotel Stay Promo</span>
+        <div style="font-size:22px;font-weight:700;color:var(--ink);margin:4px 0">10% off Hotel Rooms</div>
+        <div style="font-size:11px;color:var(--gold)">Use code on hotel checkout</div>
+      </div>
+      <button class="btn-gold hoverable" onclick="copyPromoCode('EMTSTAY', this)" style="padding:6px 12px;font-size:12px">Copy EMTSTAY</button>
+    </div>
+    <!-- Bus code -->
+    <div style="background:var(--white);border:1px dashed var(--gold);padding:24px;border-radius:4px;display:flex;justify-content:space-between;align-items:center" class="hoverable">
+      <div>
+        <span style="font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:1px">Bus Ride Promo</span>
+        <div style="font-size:22px;font-weight:700;color:var(--ink);margin:4px 0">20% off Bus Bookings</div>
+        <div style="font-size:11px;color:var(--gold)">Use code on bus checkout</div>
+      </div>
+      <button class="btn-gold hoverable" onclick="copyPromoCode('BUSRIDE', this)" style="padding:6px 12px;font-size:12px">Copy BUSRIDE</button>
+    </div>
+    <!-- Train code -->
+    <div style="background:var(--white);border:1px dashed var(--gold);padding:24px;border-radius:4px;display:flex;justify-content:space-between;align-items:center" class="hoverable">
+      <div>
+        <span style="font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:1px">Train Ticket Promo</span>
+        <div style="font-size:22px;font-weight:700;color:var(--ink);margin:4px 0">25% off Train Tickets</div>
+        <div style="font-size:11px;color:var(--gold)">Use code on train checkout</div>
+      </div>
+      <button class="btn-gold hoverable" onclick="copyPromoCode('EMTTRN', this)" style="padding:6px 12px;font-size:12px">Copy EMTTRN</button>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS BENTO -->
+<section id="destinations" style="background:var(--cream2)">
+  <div class="sec-hdr reveal">
+    <div>
+      <div class="sec-eyebrow">Top Destinations</div>
+      <h2 class="sec-head">Where Will<br>You Go Next?</h2>
+    </div>
+    <a href="#" class="link-arrow hoverable">All destinations →</a>
+  </div>
+  <div class="bento reveal">
+    <div class="dest hoverable">
+      <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=900&q=80" alt="Maldives">
+      <div class="dest-ov"><div class="dest-name">Maldives</div><div class="dest-from">From $899 · Indian Ocean</div></div>
+      <div class="dest-tag">Trending</div>
+    </div>
+    <div class="dest hoverable">
+      <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?w=600&q=80" alt="Santorini">
+      <div class="dest-ov"><div class="dest-name">Santorini</div><div class="dest-from">From $649 · Greece</div></div>
+    </div>
+    <div class="dest hoverable">
+      <img src="https://images.unsplash.com/photo-1552832230-c0197DD89297?w=600&q=80" alt="Rome">
+      <div class="dest-ov"><div class="dest-name">Rome</div><div class="dest-from">From $549 · Italy</div></div>
+    </div>
+    <div class="dest hoverable">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Swiss Alps">
+      <div class="dest-ov"><div class="dest-name">Swiss Alps</div><div class="dest-from">From $799 · Switzerland</div></div>
+    </div>
+    <div class="dest hoverable">
+      <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=900&q=80" alt="NYC">
+      <div class="dest-ov"><div class="dest-name">New York</div><div class="dest-from">From $499 · USA</div></div>
+      <div class="dest-tag">Popular</div>
+    </div>
+    <div class="dest hoverable">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai">
+      <div class="dest-ov"><div class="dest-name">Dubai</div><div class="dest-from">From $729 · UAE</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="background:var(--cream2)">
+  <div class="sec-hdr reveal">
+    <div>
+      <div class="sec-eyebrow">Why XOXO</div>
+      <h2 class="sec-head">Travel better,<br>worry less</h2>
+    </div>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <span class="why-icon">✦</span>
+      <div class="why-title">Curated Itineraries</div>
+      <p class="why-text">Every package is hand-designed by our travel experts — never auto-generated, always deeply considered.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Best Price Promise</div>
+      <p class="why-text">We compare thousands of options and guarantee the best available price at every tier.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◎</span>
+      <div class="why-title">24/7 Concierge</div>
+      <p class="why-text">Your personal travel concierge is available around the clock — before, during, and after your trip.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">⬡</span>
+      <div class="why-title">Flexible Booking</div>
+      <p class="why-text">Life happens. Our free cancellation and date-change policy gives you full peace of mind.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-bg">
+  <div class="sec-hdr reveal">
+    <div>
+      <div class="sec-eyebrow">Traveler Stories</div>
+      <h2 class="sec-head">What our guests<br>are saying</h2>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)">
+      <span style="color:var(--gold);font-size:16px">★★★★★</span> 4.9 from 12,400+ reviews
+    </div>
+  </div>
+  <div class="rrev-grid">
+    <div class="rrev-card reveal hoverable">
+      <div class="rrev-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="rrev-q">"</div>
+      <p class="rrev-text">Absolutely magical. XOXO planned every detail of our Bali trip perfectly. The private temple tour at sunrise was something I'll never forget.</p>
+      <div class="rrev-author">
+         <div class="rrev-av" style="background:var(--gold)">SR</div>
+        <div><div class="rrev-name">Sarah Reynolds</div><div class="rrev-from">London, UK</div><div class="rrev-trip">Bali Package</div></div>
+      </div>
+    </div>
+    <div class="rrev-card reveal reveal-delay-1 hoverable">
+      <div class="rrev-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="rrev-q">"</div>
+      <p class="rrev-text">The Tokyo trip was flawless from start to finish. The 24/7 support gave me real peace of mind. Already booked my next XOXO adventure!</p>
+      <div class="rrev-author">
+        <div class="rrev-av" style="background:var(--teal)">MK</div>
+        <div><div class="rrev-name">Marcus Kim</div><div class="rrev-from">New York, USA</div><div class="rrev-trip">Tokyo Package</div></div>
+      </div>
+    </div>
+    <div class="rrev-card reveal reveal-delay-2 hoverable">
+      <div class="rrev-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="rrev-q">"</div>
+      <p class="rrev-text">The Santorini itinerary was beautiful. Every hidden gem found. The sunset dinner they arranged was an unforgettable surprise for our anniversary.</p>
+      <div class="rrev-author">
+        <div class="rrev-av" style="background:var(--rose)">PC</div>
+        <div><div class="rrev-name">Priya Chandran</div><div class="rrev-from">Mumbai, India</div><div class="rrev-trip">Greece Tour</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="nl-section">
+  <div class="nl-text reveal">
+    <div class="nl-ey">Stay Inspired</div>
+    <div class="nl-head">Exclusive deals,<br><em>curated</em> for you</div>
+  </div>
+  <div class="nl-form reveal reveal-delay-1">
+    <div class="nl-input-row">
+      <input class="nl-input" type="email" placeholder="your@email.com">
+      <button class="nl-sub hoverable" onclick="alert('Thank you for subscribing!')">Subscribe</button>
+    </div>
+    <div class="nl-note">No spam, ever. Unsubscribe anytime. By subscribing you agree to our privacy policy.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid reveal">
+    <div>
+      <div class="foot-logo">XO<span>XO</span></div>
+      <p class="foot-desc">Crafting unforgettable travel experiences since 2019. Your journey, perfected to the last detail.</p>
+      <div class="foot-socials">
+        <a href="#" class="soc hoverable">𝕏</a>
+        <a href="#" class="soc hoverable">in</a>
+        <a href="#" class="soc hoverable">ig</a>
+        <a href="#" class="soc hoverable">yt</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Hotel Deals</a></li>
+        <li><a href="#">Flights</a></li>
+        <li><a href="#">Activities</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Partners</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 XOXO Travel. All rights reserved.</span>
+    <span>Made with care for wanderers worldwide</span>
+  </div>
+</footer>
+
+<!-- MY BOOKINGS DRAWER -->
+<div class="modal-overlay" id="bookingsDrawer" style="justify-content:flex-end">
+  <div class="modal-content" style="max-width:480px;height:100vh;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px;overflow:hidden">
+    <button class="modal-close hoverable" onclick="closeBookingsDrawer()">&times;</button>
+    <div class="pm-name" style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px">My Bookings</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Manage and cancel your active itineraries</p>
+    <div id="drawer-bookings-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-right:5px">
+      <!-- Bookings list -->
+    </div>
+  </div>
+</div>
+
+<!-- SIMULATED CREDIT CARD PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-content" style="max-width:480px">
+    <button class="modal-close hoverable" onclick="closePaymentModal()">&times;</button>
+    <div class="pm-name" style="margin-bottom:8px;font-family:'Cormorant Garamond',serif;font-size:28px">Secure Checkout</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Simulated payment processor portal</p>
+    
+    <!-- 3D Credit Card Preview -->
+    <div class="payment-card-layout">
+      <div class="pc-card-type" id="preview-type">VISA</div>
+      <div class="pc-chip"></div>
+      <div class="pc-card-no" id="preview-no">•••• •••• •••• ••••</div>
+      <div class="pc-card-meta">
+        <div>
+          <div class="pc-meta-label">Cardholder</div>
+          <div class="pc-meta-val" id="preview-name">YOUR NAME</div>
+        </div>
+        <div style="text-align:right">
+          <div class="pc-meta-label">Expires</div>
+          <div class="pc-meta-val" id="preview-exp">MM/YY</div>
+        </div>
+      </div>
+      
+      <!-- Processing overlay -->
+      <div class="payment-processing-overlay" id="paymentLoading">
+        <div class="pay-spinner"></div>
+        <div class="pay-status-text" id="payStatusText">Contacting Gateway...</div>
+        <div class="pay-status-subtext">Do not refresh or close this window</div>
+      </div>
+    </div>
+    
+    <div class="booking-form" id="paymentForm">
+      <div class="pay-input-field">
+        <label>Card Number</label>
+        <input type="text" id="pay-card-no" placeholder="4111 2222 3333 4444" maxlength="19" oninput="formatCardNumber(this)">
+      </div>
+      <div class="pay-input-field">
+        <label>Cardholder Name</label>
+        <input type="text" id="pay-card-name" placeholder="John Doe" oninput="updateCardName(this.value)">
+      </div>
+      <div class="pay-input-row">
+        <div class="pay-input-field">
+          <label>Expiration Date</label>
+          <input type="text" id="pay-card-exp" placeholder="MM/YY" maxlength="5" oninput="formatCardExpiry(this)">
+        </div>
+        <div class="pay-input-field" style="max-width:110px">
+          <label>CVV / CVC</label>
+          <input type="password" id="pay-card-cvv" placeholder="123" maxlength="4">
+        </div>
+      </div>
+      
+      <div class="pay-input-field" style="margin-top:14px">
+        <label>Promo Code</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="text" id="pay-promo-code" placeholder="e.g. XOXOFLY" style="flex:1;text-transform:uppercase">
+          <button type="button" class="btn-outline hoverable" onclick="applyPromoCode()" style="padding:10px 14px;font-size:12px;height:45px;white-space:nowrap">Apply</button>
+        </div>
+        <span id="promo-status-msg" style="font-size:11px;margin-top:4px;display:block"></span>
+      </div>
+
+      <div id="checkout-amount-summary" style="margin-top:16px;font-size:13px;border-top:1px dashed var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span id="checkout-subtotal" style="font-weight:500">$0.00</span></div>
+        <div id="checkout-discount-row" style="display:none;justify-content:space-between;color:var(--green)"><span>Discount</span><span id="checkout-discount">-$0.00</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;border-top:1px solid var(--border);padding-top:6px;margin-top:4px"><span>Total Amount</span><span id="checkout-total" style="color:var(--rose)">$0.00</span></div>
+      </div>
+
+      <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:14px" id="paySubmitBtn" onclick="submitGatewayPayment()">Authorize Payment ($0.00)</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING RESERVATION MODAL (For Package Direct Bookings) -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-content">
+    <button class="modal-close hoverable" onclick="closeBookingModal()">&times;</button>
+    <div class="pm-name" id="bmTitle" style="margin-bottom:12px;font-family:'Cormorant Garamond',serif;font-size:28px">Confirm Reservation</div>
+    <p id="bmDetails" style="font-size:14px;color:var(--muted);margin-bottom:24px">Package Registration</p>
+    
+    <div class="booking-form" id="bookingForm">
+      <div class="booking-form-row">
+        <div class="sf"><label>First Name</label><input type="text" id="bm-fname" placeholder="John"></div>
+        <div class="sf"><label>Last Name</label><input type="text" id="bm-lname" placeholder="Doe"></div>
+      </div>
+      <div class="sf"><label>Email Address</label><input type="email" id="bm-email" placeholder="john.doe@email.com"></div>
+      <div class="booking-form-row">
+        <div class="sf"><label>Passport Number</label><input type="text" id="bm-passport" placeholder="A1234567"></div>
+        <div class="sf">
+          <label>Assigned Seat</label>
+          <input type="text" id="bm-seat" readonly value="P-1" style="width:100%">
+        </div>
+      </div>
+      <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="confirmTicketBooking()">Purchase Package</button>
+    </div>
+
+    <!-- Generated Boarding Pass / Ticket -->
+    <div class="boarding-pass-wrap" id="boardingPass">
+      <div class="bp-header">
+        <div class="bp-title">XOXO LUXURY PACKAGE TICKET</div>
+        <div class="bp-class" id="bpClass">PREMIUM TOUR</div>
+      </div>
+      <div class="bp-body">
+        <div class="bp-item"><span class="bp-lbl">Passenger</span><span class="bp-val" id="bpName">John Doe</span></div>
+        <div class="bp-item"><span class="bp-lbl">Package Name</span><span class="bp-val" id="bpFlight">BALI TOUR</span></div>
+        <div class="bp-item"><span class="bp-lbl">Class</span><span class="bp-val">Luxury Package</span></div>
+        <div class="bp-item"><span class="bp-lbl">Departure</span><span class="bp-val" id="bpDate">Aug 17, 2025</span></div>
+        <div class="bp-item" style="grid-column: span 2"><span class="bp-lbl">Seat/Reference</span><span class="bp-val" id="bpSeat">P-1</span></div>
+      </div>
+      <div class="bp-footer">
+        <div class="bp-barcode">||| | | |||| || | || | ||| ||</div>
+        <div class="bp-lbl" style="text-align:right">Check email for custom itinerary details</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+let currentBookingFlightData = null;
+
+function openBooking(packageName, price) {
+  currentBookingFlight = { details: packageName, price: price };
+  document.getElementById('bmDetails').innerText = `${packageName} | Price: $${price}`;
+  document.getElementById('bookingForm').style.display = 'flex';
+  document.getElementById('boardingPass').style.display = 'none';
+  document.getElementById('bmTitle').innerText = "Confirm Reservation";
+  document.getElementById('bookingModal').classList.add('active');
+}
+
+function closeBookingModal() {
+  document.getElementById('bookingModal').classList.remove('active');
+  currentBookingFlight = null;
+}
+
+function confirmTicketBooking() {
+  const fname = document.getElementById('bm-fname').value.trim();
+  const lname = document.getElementById('bm-lname').value.trim();
+  const email = document.getElementById('bm-email').value.trim();
+  const passport = document.getElementById('bm-passport').value.trim();
+  const seat = document.getElementById('bm-seat').value.trim();
+
+  if (!fname || !lname || !email || !passport) {
+    alert("Please fill in passenger information.");
+    return;
+  }
+
+  const finalPrice = currentBookingFlight.price;
+
+  currentBookingFlightData = {
+    flightDetails: `${currentBookingFlight.details} Tour`,
+    price: finalPrice,
+    firstName: fname,
+    lastName: lname,
+    email: email,
+    passport: passport,
+    seat: seat
+  };
+
+  closeBookingModal();
+  openPaymentModal(finalPrice, finalizeFlightBooking);
+}
+
+async function finalizeFlightBooking(transactionId) {
+  const payload = {
+    ...currentBookingFlightData,
+    transactionId: transactionId
+  };
+  if (activePromoDiscount > 0) {
+    const discountAmount = Math.round(payload.price * (activePromoDiscount / 100));
+    payload.price = Math.max(0, payload.price - discountAmount);
+  }
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      document.getElementById('bookingForm').style.display = 'none';
+      document.getElementById('bmTitle').innerText = "Reservation Successful!";
+      
+      document.getElementById('bpName').innerText = `${payload.firstName.toUpperCase()} / ${payload.lastName.toUpperCase()}`;
+      document.getElementById('bpSeat').innerText = payload.seat;
+      document.getElementById('bpFlight').innerText = payload.flightDetails.toUpperCase();
+      document.getElementById('bpDate').innerText = new Date(Date.now() + 86400000 * 30).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric'});
+
+      document.getElementById('boardingPass').style.display = 'block';
+      document.getElementById('bookingModal').classList.add('active'); // Re-open to show ticket!
+      
+      showBannerNotification("Booking Confirmed!", `Successfully booked ${payload.flightDetails} for ${payload.firstName} ${payload.lastName}.`);
+
+      document.getElementById('bm-fname').value = '';
+      document.getElementById('bm-lname').value = '';
+      document.getElementById('bm-email').value = '';
+      document.getElementById('bm-passport').value = '';
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+</script>
+</body>
+</html>

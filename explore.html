@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOXO — Destination Explore Guides</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="index.html#packages" onclick="closeMobile()">Packages</a>
+  <a href="flights.html" onclick="closeMobile()">Flight Search</a>
+  <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="flights.html">Flight Search</a></li>
+    <li><a href="partners.html">Partner Hub</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
+    <button class="btn-outline">Sign In</button>
+    <button class="btn-gold">Get Started</button>
+  </div>
+  <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO SPLIT -->
+<div style="padding-top:100px; padding-bottom:40px; background:var(--cream); text-align:center;">
+  <div class="sec-eyebrow" style="justify-content:center;">Travel Guides</div>
+  <h2 class="sec-head" style="margin-bottom:8px;">Explore <em>Places & Dining</em></h2>
+  <p class="sec-sub" style="margin: 0 auto 30px;">Discover the finest attractions, historic landmarks, and top culinary spots in the world's most vibrant cities.</p>
+</div>
+
+<!-- SEARCH WIDGET -->
+<div class="search-wrap" id="explore-search-dashboard-section" style="margin-top:0;">
+  <div class="search-card">
+    <div class="search-tabs">
+      <button class="stab" onclick="location.href='flights.html'">Flights</button>
+      <button class="stab" onclick="location.href='buses.html'">Buses</button>
+      <button class="stab" onclick="location.href='trains.html'">Trains</button>
+      <button class="stab" onclick="location.href='hotels.html'">Hotels</button>
+      <button class="stab active" onclick="location.href='#'">Explore Guides</button>
+      <button class="stab" onclick="location.href='index.html#packages'">Packages</button>
+    </div>
+    
+    <!-- Explore Guides Search Tab -->
+    <div class="sform active" id="explore-tab-sf">
+      <div class="search-row">
+        <div class="sf">
+          <label>City or District</label>
+          <input type="text" id="explore-city" value="Agra" placeholder="Paris, Tokyo, Rome, Bali, Agra…">
+        </div>
+        <button class="search-btn2 hoverable" onclick="triggerExploreSearch()">Explore Places & Dining</button>
+      </div>
+      <div class="route-chips">
+        <span>Popular Guides:</span>
+        <button class="rchip hoverable" onclick="setExploreCity('Agra')">Agra</button>
+        <button class="rchip hoverable" onclick="setExploreCity('Tokyo')">Tokyo</button>
+        <button class="rchip hoverable" onclick="setExploreCity('Paris')">Paris</button>
+        <button class="rchip hoverable" onclick="setExploreCity('Rome')">Rome</button>
+        <button class="rchip hoverable" onclick="setExploreCity('Bali')">Bali</button>
+      </div>
+    </div>
+
+    <!-- EXPLORE GUIDES DASHBOARD -->
+    <div class="search-dashboard" id="exploreSearchDashboard" style="grid-template-columns: 1fr; margin-top:40px;">
+      <div style="grid-column: span 1">
+        <h3 id="exploreCityHeader" style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;margin-bottom:12px">Agra City Guide</h3>
+        <p id="exploreCitySub" style="font-size:14px;color:var(--muted);margin-bottom:32px">Explore the finest attractions and top culinary delights curated for this historic city.</p>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px" class="explore-details-grid">
+          <!-- Attractions column -->
+          <div>
+            <h4 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:8px;display:flex;align-items:center;gap:10px">🏛 Famous Places</h4>
+            <div id="explorePlacesList" style="display:flex;flex-direction:column;gap:20px"></div>
+          </div>
+          
+          <!-- Restaurants column -->
+          <div>
+            <h4 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:8px;display:flex;align-items:center;gap:10px">🍴 Culinary & Dining Guide</h4>
+            <div id="exploreRestaurantsList" style="display:flex;flex-direction:column;gap:20px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MY BOOKINGS DRAWER -->
+<div class="modal-overlay" id="bookingsDrawer" style="justify-content:flex-end">
+  <div class="modal-content" style="max-width:480px;height:100vh;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px;overflow:hidden">
+    <button class="modal-close hoverable" onclick="closeBookingsDrawer()">&times;</button>
+    <div class="pm-name" style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px">My Bookings</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Manage and cancel your active itineraries</p>
+    <div id="drawer-bookings-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-right:5px">
+      <!-- Bookings list -->
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+function setExploreCity(city) {
+  document.getElementById('explore-city').value = city;
+  triggerExploreSearch();
+}
+
+async function triggerExploreSearch() {
+  const city = document.getElementById('explore-city').value.trim();
+  
+  if (!city) {
+    alert("Please enter a city name.");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/explore?city=${encodeURIComponent(city)}`);
+    const data = await res.json();
+    
+    document.getElementById('exploreSearchDashboard').classList.add('active');
+    document.getElementById('exploreSearchDashboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    renderExploreResults(city, data.places, data.restaurants);
+  } catch (err) {
+    alert('Explore API currently offline. Start the Node backend server.');
+    console.error(err);
+  }
+}
+
+function renderExploreResults(cityName, places, restaurants) {
+  document.getElementById('exploreCityHeader').innerText = `${cityName.toUpperCase()} City Guide`;
+  document.getElementById('exploreCitySub').innerText = `Discover famous attractions and top-rated restaurants in ${cityName}.`;
+  
+  const placesList = document.getElementById('explorePlacesList');
+  const restsList = document.getElementById('exploreRestaurantsList');
+  
+  placesList.innerHTML = '';
+  restsList.innerHTML = '';
+
+  if (places.length === 0) {
+    placesList.innerHTML = `<div class="no-results" style="grid-column: span 1">No famous attractions found for "${cityName}".</div>`;
+  } else {
+    places.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'explore-card hoverable';
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <div class="explore-card-content">
+          <div>
+            <div class="explore-card-title">${p.name}</div>
+            <div class="explore-card-meta">${p.category} · ★ ${p.rating}</div>
+          </div>
+          <div class="explore-card-desc">${p.description}</div>
+        </div>
+      `;
+      placesList.appendChild(card);
+    });
+  }
+
+  if (restaurants.length === 0) {
+    restsList.innerHTML = `<div class="no-results" style="grid-column: span 1">No top restaurants found for "${cityName}".</div>`;
+  } else {
+    restaurants.forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'explore-card hoverable';
+      card.innerHTML = `
+        <img src="${r.image}" alt="${r.name}">
+        <div class="explore-card-content">
+          <div>
+            <div class="explore-card-title">${r.name}</div>
+            <div class="explore-card-meta">${r.cuisine} · ${r.priceRange} · ★ ${r.rating}</div>
+          </div>
+          <div class="explore-card-desc">${r.description}</div>
+        </div>
+      `;
+      restsList.appendChild(card);
+    });
+  }
+}
+</script>
+</body>
+</html>

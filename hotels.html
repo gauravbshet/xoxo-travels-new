@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOXO — Luxury Hotel Bookings</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="index.html#packages" onclick="closeMobile()">Packages</a>
+  <a href="flights.html" onclick="closeMobile()">Flight Search</a>
+  <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="flights.html">Flight Search</a></li>
+    <li><a href="partners.html">Partner Hub</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
+    <button class="btn-outline">Sign In</button>
+    <button class="btn-gold">Get Started</button>
+  </div>
+  <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO SPLIT -->
+<div style="padding-top:100px; padding-bottom:40px; background:var(--cream); text-align:center;">
+  <div class="sec-eyebrow" style="justify-content:center;">Luxury Stays</div>
+  <h2 class="sec-head" style="margin-bottom:8px;">Search & Book <em>Elite Hotels</em></h2>
+  <p class="sec-sub" style="margin: 0 auto 30px;">Compare top-tier hotels and villas, customize room choices, and book your dream stays.</p>
+</div>
+
+<!-- SEARCH WIDGET -->
+<div class="search-wrap" id="hotel-search-dashboard-section" style="margin-top:0;">
+  <div class="search-card">
+    <div class="search-tabs">
+      <button class="stab" onclick="location.href='flights.html'">Flights</button>
+      <button class="stab" onclick="location.href='buses.html'">Buses</button>
+      <button class="stab" onclick="location.href='trains.html'">Trains</button>
+      <button class="stab active" onclick="location.href='#'">Hotels</button>
+      <button class="stab" onclick="location.href='explore.html'">Explore Guides</button>
+      <button class="stab" onclick="location.href='index.html#packages'">Packages</button>
+    </div>
+    
+    <!-- Hotels Tab -->
+    <div class="sform active" id="hotels-tab-sf">
+      <div class="search-row">
+        <div class="sf">
+          <label>Destination</label>
+          <input type="text" id="hotel-destination" value="Paris" placeholder="Paris, Bali, Tokyo…">
+        </div>
+        <div class="sf"><label>Check In</label><input type="date" id="hotel-checkin"></div>
+        <div class="sf"><label>Check Out</label><input type="date" id="hotel-checkout"></div>
+        <div class="sf" style="max-width:130px">
+          <label>Guests</label>
+          <select id="hotel-guests"><option value="1">1 Guest</option><option value="2">2 Guests</option><option value="3">3+ Guests</option></select>
+        </div>
+        <button class="search-btn2 hoverable" onclick="triggerHotelSearch()">Find Hotels</button>
+      </div>
+      <div class="route-chips">
+        <span>Popular:</span>
+        <button class="rchip hoverable" onclick="setHotelLocation('Paris')">Paris</button>
+        <button class="rchip hoverable" onclick="setHotelLocation('Tokyo')">Tokyo</button>
+        <button class="rchip hoverable" onclick="setHotelLocation('Rome')">Rome</button>
+        <button class="rchip hoverable" onclick="setHotelLocation('Bali')">Bali</button>
+      </div>
+    </div>
+
+    <!-- HOTEL SEARCH RESULTS DASHBOARD -->
+    <div class="search-dashboard" id="hotelSearchDashboard" style="margin-top:40px;">
+      <div class="sd-sidebar">
+        <h3>Filter Hotels</h3>
+        <div class="filter-group">
+          <h4>Star Rating</h4>
+          <label class="filter-opt"><input type="checkbox" class="rating-filter" value="5" checked onchange="filterHotels()"> 5 Star</label>
+          <label class="filter-opt"><input type="checkbox" class="rating-filter" value="4" checked onchange="filterHotels()"> 4 Star</label>
+          <label class="filter-opt"><input type="checkbox" class="rating-filter" value="3" checked onchange="filterHotels()"> 3 Star</label>
+        </div>
+        <div class="filter-group">
+          <h4>Amenities</h4>
+          <label class="filter-opt"><input type="checkbox" class="amenity-filter" value="WiFi" checked onchange="filterHotels()"> Free Wi-Fi</label>
+          <label class="filter-opt"><input type="checkbox" class="amenity-filter" value="Pool" checked onchange="filterHotels()"> Swimming Pool</label>
+          <label class="filter-opt"><input type="checkbox" class="amenity-filter" value="Spa" checked onchange="filterHotels()"> Luxury Spa</label>
+          <label class="filter-opt"><input type="checkbox" class="amenity-filter" value="Gym" checked onchange="filterHotels()"> Fitness Center</label>
+        </div>
+        <div class="filter-group">
+          <h4>Max Price (Per Night)</h4>
+          <input type="range" id="hotel-price-range" min="50" max="1000" value="1000" step="50" oninput="updateHotelPriceFilter(this.value)">
+          <div class="price-range-label">
+            <span>$50</span>
+            <span id="hotel-price-range-val" style="font-weight:600;color:var(--gold)">$1,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="sd-main">
+        <div class="sd-sort-bar">
+          <div class="sd-count" id="hotelResultsCount">0 hotels found</div>
+          <div class="sd-sorts">
+            <span>Sort by:</span>
+            <button class="sort-btn active hoverable" onclick="sortHotelResults('price', this)">Cheapest</button>
+            <button class="sort-btn hoverable" onclick="sortHotelResults('rating', this)">Rating</button>
+          </div>
+        </div>
+        <div class="hotel-results-list" id="hotelResultsList">
+          <div class="no-results">Search for accommodation to view premium resort options.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MY BOOKINGS DRAWER -->
+<div class="modal-overlay" id="bookingsDrawer" style="justify-content:flex-end">
+  <div class="modal-content" style="max-width:480px;height:100vh;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px;overflow:hidden">
+    <button class="modal-close hoverable" onclick="closeBookingsDrawer()">&times;</button>
+    <div class="pm-name" style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px">My Bookings</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Manage and cancel your active itineraries</p>
+    <div id="drawer-bookings-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-right:5px">
+      <!-- Bookings list -->
+    </div>
+  </div>
+</div>
+
+<!-- SIMULATED CREDIT CARD PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-content" style="max-width:480px">
+    <button class="modal-close hoverable" onclick="closePaymentModal()">&times;</button>
+    <div class="pm-name" style="margin-bottom:8px;font-family:'Cormorant Garamond',serif;font-size:28px">Secure Checkout</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Simulated payment processor portal</p>
+    
+    <!-- 3D Credit Card Preview -->
+    <div class="payment-card-layout">
+      <div class="pc-card-type" id="preview-type">VISA</div>
+      <div class="pc-chip"></div>
+      <div class="pc-card-no" id="preview-no">•••• •••• •••• ••••</div>
+      <div class="pc-card-meta">
+        <div>
+          <div class="pc-meta-label">Cardholder</div>
+          <div class="pc-meta-val" id="preview-name">YOUR NAME</div>
+        </div>
+        <div style="text-align:right">
+          <div class="pc-meta-label">Expires</div>
+          <div class="pc-meta-val" id="preview-exp">MM/YY</div>
+        </div>
+      </div>
+      
+      <!-- Processing overlay -->
+      <div class="payment-processing-overlay" id="paymentLoading">
+        <div class="pay-spinner"></div>
+        <div class="pay-status-text" id="payStatusText">Contacting Gateway...</div>
+        <div class="pay-status-subtext">Do not refresh or close this window</div>
+      </div>
+    </div>
+    
+    <div class="booking-form" id="paymentForm">
+      <div class="pay-input-field">
+        <label>Card Number</label>
+        <input type="text" id="pay-card-no" placeholder="4111 2222 3333 4444" maxlength="19" oninput="formatCardNumber(this)">
+      </div>
+      <div class="pay-input-field">
+        <label>Cardholder Name</label>
+        <input type="text" id="pay-card-name" placeholder="John Doe" oninput="updateCardName(this.value)">
+      </div>
+      <div class="pay-input-row">
+        <div class="pay-input-field">
+          <label>Expiration Date</label>
+          <input type="text" id="pay-card-exp" placeholder="MM/YY" maxlength="5" oninput="formatCardExpiry(this)">
+        </div>
+        <div class="pay-input-field" style="max-width:110px">
+          <label>CVV / CVC</label>
+          <input type="password" id="pay-card-cvv" placeholder="123" maxlength="4">
+        </div>
+      </div>
+      
+      <div class="pay-input-field" style="margin-top:14px">
+        <label>Promo Code</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="text" id="pay-promo-code" placeholder="e.g. XOXOFLY" style="flex:1;text-transform:uppercase">
+          <button type="button" class="btn-outline hoverable" onclick="applyPromoCode()" style="padding:10px 14px;font-size:12px;height:45px;white-space:nowrap">Apply</button>
+        </div>
+        <span id="promo-status-msg" style="font-size:11px;margin-top:4px;display:block"></span>
+      </div>
+
+      <div id="checkout-amount-summary" style="margin-top:16px;font-size:13px;border-top:1px dashed var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span id="checkout-subtotal" style="font-weight:500">$0.00</span></div>
+        <div id="checkout-discount-row" style="display:none;justify-content:space-between;color:var(--green)"><span>Discount</span><span id="checkout-discount">-$0.00</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;border-top:1px solid var(--border);padding-top:6px;margin-top:4px"><span>Total Amount</span><span id="checkout-total" style="color:var(--rose)">$0.00</span></div>
+      </div>
+
+      <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:14px" id="paySubmitBtn" onclick="submitGatewayPayment()">Authorize Payment ($0.00)</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOTEL DETAILS MODAL -->
+<div class="modal-overlay" id="hotelModal">
+  <div class="modal-content" style="max-width:720px;padding:32px">
+    <button class="modal-close hoverable" onclick="closeHotelModal()">&times;</button>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px">
+      <div>
+        <img id="hm-image" src="" alt="Hotel" style="width:100%;height:220px;object-fit:cover;border-radius:4px;margin-bottom:16px">
+        <div class="pm-name" id="hm-name" style="font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.1;margin-bottom:8px">Hotel Name</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span id="hm-rating" style="color:var(--gold);font-size:14px">★★★★★</span>
+          <span id="hm-user-rating" class="bc-rating-badge">★ 9.2</span>
+        </div>
+        <p id="hm-description" style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">Hotel description...</p>
+      </div>
+      <div>
+        <div class="summary-title" style="margin-bottom:12px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">Room Configuration</div>
+        <div class="filter-group">
+          <label>Room Category</label>
+          <select id="hm-room-type" class="hoverable" onchange="updateHotelTotalCost()" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:2px;margin-top:6px;font-family:'Outfit',sans-serif">
+            <option value="Deluxe Room">Deluxe Room (Standard Rate)</option>
+            <option value="Executive Suite">Executive Suite (+50%)</option>
+            <option value="Presidential Penthouse">Presidential Penthouse (+150%)</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+          <div class="sf"><label>Check In</label><input type="date" id="hm-checkin" onchange="updateHotelTotalCost()"></div>
+          <div class="sf"><label>Nights</label><input type="number" id="hm-nights" min="1" value="1" onchange="updateHotelTotalCost()"></div>
+        </div>
+        <div class="sf"><label>Guest Name</label><input type="text" id="hm-guest-name" placeholder="Full Name"></div>
+        <div class="sf"><label>Email Address</label><input type="email" id="hm-guest-email" placeholder="name@email.com"></div>
+        
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:15px;display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-size:13px;font-weight:700;text-transform:uppercase;color:var(--muted)">Total Cost</span>
+          <span id="hm-total" style="font-size:24px;font-weight:700;color:var(--rose)">$0</span>
+        </div>
+        <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:15px" onclick="proceedToHotelPayment()">Reserve & Checkout</button>
+      </div>
+    </div>
+    
+    <!-- Amenities list -->
+    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px">
+      <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px">Hotel Amenities</div>
+      <div id="hm-amenities" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOTEL VOUCHER MODAL -->
+<div class="modal-overlay" id="hotelVoucherModal">
+  <div class="modal-content" style="max-width:600px">
+    <button class="modal-close hoverable" onclick="closeHotelVoucherModal()">&times;</button>
+    <div class="pm-name" style="margin-bottom:6px;font-family:'Cormorant Garamond',serif;font-size:28px;text-align:center">Booking Confirmed!</div>
+    <p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:20px">Your accommodation voucher is issued below</p>
+    
+    <div class="bus-ticket-wrap" id="hotelVoucher" style="border:1px solid var(--border);border-radius:4px">
+      <div class="bt-header" style="background:var(--gold);padding:18px 24px">
+        <div class="bt-title" id="hv-hotel-name" style="font-size:20px;font-weight:700;color:var(--white)">GRAND HYATT</div>
+        <div class="bt-badge" id="hv-room-type" style="background:rgba(255,255,255,0.2);color:var(--white);padding:2px 8px;border-radius:2px;font-size:10px">DELUXE ROOM</div>
+      </div>
+      <div class="bt-body" style="padding:24px;display:grid;grid-template-columns:3fr 1fr;gap:20px">
+        <div class="bt-info-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="bp-item"><span class="bp-lbl" style="font-size:9px;text-transform:uppercase;color:var(--muted)">Guest</span><span class="bp-val" id="hv-guest" style="font-size:14px;font-weight:600">John Doe</span></div>
+          <div class="bp-item"><span class="bp-lbl" style="font-size:9px;text-transform:uppercase;color:var(--muted)">Check-In</span><span class="bp-val" id="hv-checkin" style="font-size:14px;font-weight:600">Aug 17, 2025</span></div>
+          <div class="bp-item"><span class="bp-lbl" style="font-size:9px;text-transform:uppercase;color:var(--muted)">Nights</span><span class="bp-val" id="hv-nights" style="font-size:14px;font-weight:600">3 Nights</span></div>
+          <div class="bp-item"><span class="bp-lbl" style="font-size:9px;text-transform:uppercase;color:var(--muted)">Location</span><span class="bp-val" id="hv-location" style="font-size:14px;font-weight:600">Paris</span></div>
+          <div class="bp-item"><span class="bp-lbl" style="font-size:9px;text-transform:uppercase;color:var(--muted)">Total Paid</span><span class="bp-val" id="hv-price" style="font-size:14px;font-weight:600">$1,350</span></div>
+          <div class="bp-item" style="grid-column:span 2"><span class="bp-lbl" style="font-size:9px;text-transform:uppercase;color:var(--muted)">Transaction ID</span><span class="bp-val" id="hv-txn" style="font-size:13px;font-weight:600">TXN-000000</span></div>
+        </div>
+        <div class="bt-qr-box" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <svg class="bt-qr-svg" viewBox="0 0 100 100" style="width:72px;height:72px">
+            <rect x="10" y="10" width="20" height="20" fill="#1a1510"/>
+            <rect x="15" y="15" width="10" height="10" fill="#fff"/>
+            <rect x="70" y="10" width="20" height="20" fill="#1a1510"/>
+            <rect x="75" y="15" width="10" height="10" fill="#fff"/>
+            <rect x="10" y="70" width="20" height="20" fill="#1a1510"/>
+            <rect x="15" y="75" width="10" height="10" fill="#fff"/>
+            <rect x="40" y="40" width="20" height="20" fill="#1a1510"/>
+            <rect x="45" y="45" width="10" height="10" fill="#fff"/>
+            <rect x="40" y="15" width="15" height="5" fill="#1a1510"/>
+            <rect x="15" y="45" width="5" height="15" fill="#1a1510"/>
+          </svg>
+          <span style="font-size:7px;color:var(--muted);text-transform:uppercase;margin-top:6px;letter-spacing:1px">Voucher QR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+async function triggerHotelSearch() {
+  const location = document.getElementById('hotel-destination').value.trim();
+  
+  if (!location) {
+    alert("Please enter a destination city.");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/hotels?location=${encodeURIComponent(location)}`);
+    activeHotelResults = await res.json();
+    
+    document.getElementById('hotelSearchDashboard').classList.add('active');
+    document.getElementById('hotelSearchDashboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    filterHotels();
+  } catch (err) {
+    alert('Hotel API offline. Start the Node backend server.');
+    console.error(err);
+  }
+}
+
+function filterHotels() {
+  const selectedRatings = [];
+  document.querySelectorAll('.rating-filter:checked').forEach(cb => selectedRatings.push(cb.value));
+  activeHotelFilters.ratings = selectedRatings;
+  
+  const selectedAmenities = [];
+  document.querySelectorAll('.amenity-filter:checked').forEach(cb => selectedAmenities.push(cb.value));
+  activeHotelFilters.amenities = selectedAmenities;
+
+  let filtered = activeHotelResults.filter(h => {
+    if (activeHotelFilters.ratings.length > 0 && !activeHotelFilters.ratings.includes(String(h.rating))) return false;
+    
+    const hotelAms = h.amenities ? h.amenities.split(',') : [];
+    for (const am of activeHotelFilters.amenities) {
+      if (!hotelAms.includes(am)) return false;
+    }
+    
+    if (h.price > activeHotelFilters.maxPrice) return false;
+    
+    return true;
+  });
+
+  if (currentHotelSort === 'price') {
+    filtered.sort((a, b) => a.price - b.price);
+  } else if (currentHotelSort === 'rating') {
+    filtered.sort((a, b) => b.rating - a.rating);
+  }
+
+  renderHotelResults(filtered);
+}
+
+function sortHotelResults(criterion, button) {
+  document.querySelectorAll('#hotelSearchDashboard .sort-btn').forEach(btn => btn.classList.remove('active'));
+  button.classList.add('active');
+  currentHotelSort = criterion;
+  filterHotels();
+}
+
+function renderHotelResults(hotels) {
+  const resultsList = document.getElementById('hotelResultsList');
+  const resultsCount = document.getElementById('hotelResultsCount');
+  
+  resultsCount.innerText = `${hotels.length} hotel${hotels.length !== 1 ? 's' : ''} found`;
+  resultsList.innerHTML = '';
+
+  if (hotels.length === 0) {
+    resultsList.innerHTML = `<div class="no-results">No hotels match your filters. Try adjusting query options.</div>`;
+    return;
+  }
+
+  hotels.forEach(h => {
+    const amBadges = h.amenities ? h.amenities.split(',').map(am => `<span class="hotel-amenity-badge">${am}</span>`).join('') : '';
+    const stars = '★'.repeat(h.rating) + '☆'.repeat(5 - h.rating);
+    
+    const card = document.createElement('div');
+    card.className = 'hotel-card hoverable';
+    card.innerHTML = `
+      <img src="${h.image}" class="hotel-img-left" alt="${h.name}">
+      <div>
+        <div style="font-size:18px;font-weight:700">${h.name}</div>
+        <div style="font-size:13px;color:var(--gold);margin:4px 0">${stars} Rating</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5">${h.description}</p>
+        <div style="margin-top:6px">${amBadges}</div>
+      </div>
+      <div class="bc-price-book" style="border-left: 1px solid var(--border);padding-left: 20px;height:100%">
+        <div class="bc-price">$${h.price}</div>
+        <div class="bc-price-lbl" style="margin-bottom:14px">per night</div>
+        <button class="bc-btn hoverable" onclick="openHotelModal(${h.id})">View Deal</button>
+      </div>
+    `;
+    resultsList.appendChild(card);
+  });
+}
+
+function setHotelLocation(loc) {
+  document.getElementById('hotel-destination').value = loc;
+  triggerHotelSearch();
+}
+
+function updateHotelPriceFilter(val) {
+  document.getElementById('hotel-price-range-val').innerText = `$${Number(val).toLocaleString()}`;
+  activeHotelFilters.maxPrice = Number(val);
+  filterHotels();
+}
+
+function openHotelModal(id) {
+  const hotel = activeHotelResults.find(h => h.id === id);
+  if (!hotel) return;
+
+  currentBookingHotel = hotel;
+  
+  document.getElementById('hm-image').src = hotel.image;
+  document.getElementById('hm-name').innerText = hotel.name;
+  document.getElementById('hm-rating').innerText = '★'.repeat(hotel.rating) + '☆'.repeat(5 - hotel.rating);
+  document.getElementById('hm-user-rating').innerText = `★ ${hotel.userRating}`;
+  document.getElementById('hm-description').innerText = hotel.description;
+  document.getElementById('hm-room-type').value = 'Deluxe Room';
+  document.getElementById('hm-nights').value = '1';
+  
+  const today = new Date().toISOString().substring(0,10);
+  document.getElementById('hm-checkin').value = today;
+  
+  const container = document.getElementById('hm-amenities');
+  container.innerHTML = '';
+  if (hotel.amenities) {
+    hotel.amenities.split(',').forEach(am => {
+      const badge = document.createElement('span');
+      badge.className = 'hotel-amenity-badge';
+      badge.innerText = am;
+      container.appendChild(badge);
+    });
+  }
+
+  updateHotelTotalCost();
+  document.getElementById('hotelModal').classList.add('active');
+}
+
+function closeHotelModal() {
+  document.getElementById('hotelModal').classList.remove('active');
+  currentBookingHotel = null;
+}
+
+function updateHotelTotalCost() {
+  if (!currentBookingHotel) return;
+  
+  const roomType = document.getElementById('hm-room-type').value;
+  const nights = Number(document.getElementById('hm-nights').value) || 1;
+  
+  let rateMultiplier = 1.0;
+  if (roomType === 'Executive Suite') rateMultiplier = 1.5;
+  else if (roomType === 'Presidential Penthouse') rateMultiplier = 2.5;
+  
+  const total = Math.round(currentBookingHotel.price * rateMultiplier * nights);
+  document.getElementById('hm-total').innerText = `$${total.toLocaleString()}`;
+}
+
+let currentHotelBookingPayload = null;
+
+function proceedToHotelPayment() {
+  const name = document.getElementById('hm-guest-name').value.trim();
+  const email = document.getElementById('hm-guest-email').value.trim();
+  const roomType = document.getElementById('hm-room-type').value;
+  const nights = Number(document.getElementById('hm-nights').value) || 1;
+  const checkin = document.getElementById('hm-checkin').value;
+  
+  if (!name || !email) {
+    alert("Please fill in your contact information.");
+    return;
+  }
+
+  let rateMultiplier = 1.0;
+  if (roomType === 'Executive Suite') rateMultiplier = 1.5;
+  else if (roomType === 'Presidential Penthouse') rateMultiplier = 2.5;
+  
+  const totalPrice = Math.round(currentBookingHotel.price * rateMultiplier * nights);
+
+  currentHotelBookingPayload = {
+    hotelId: currentBookingHotel.id,
+    guestName: name,
+    email: email,
+    roomType: roomType,
+    nights: nights,
+    checkInDate: checkin,
+    totalPrice: totalPrice
+  };
+
+  closeHotelModal();
+  openPaymentModal(totalPrice, finalizeHotelBooking);
+}
+
+async function finalizeHotelBooking(transactionId) {
+  const payload = {
+    ...currentHotelBookingPayload,
+    transactionId: transactionId
+  };
+  if (activePromoDiscount > 0) {
+    const discountAmount = Math.round(payload.totalPrice * (activePromoDiscount / 100));
+    payload.totalPrice = Math.max(0, payload.totalPrice - discountAmount);
+  }
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/hotel-bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      document.getElementById('hv-hotel-name').innerText = currentBookingHotel.name.toUpperCase();
+      document.getElementById('hv-room-type').innerText = payload.roomType.toUpperCase();
+      document.getElementById('hv-guest').innerText = payload.guestName;
+      document.getElementById('hv-checkin').innerText = payload.checkInDate;
+      document.getElementById('hv-nights').innerText = `${payload.nights} Night${payload.nights !== 1 ? 's' : ''}`;
+      document.getElementById('hv-location').innerText = currentBookingHotel.location;
+      document.getElementById('hv-price').innerText = `$${payload.totalPrice}`;
+      document.getElementById('hv-txn').innerText = transactionId;
+
+      document.getElementById('hotelVoucherModal').classList.add('active');
+      showBannerNotification("Stay Confirmed!", `Voucher created for ${payload.guestName} at ${currentBookingHotel.name}.`);
+      
+      triggerHotelSearch(); 
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+function closeHotelVoucherModal() {
+  document.getElementById('hotelVoucherModal').classList.remove('active');
+  currentHotelBookingPayload = null;
+}
+</script>
+</body>
+</html>

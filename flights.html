@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOXO — Luxury Flight Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="index.html#packages" onclick="closeMobile()">Packages</a>
+  <a href="#" onclick="closeMobile()">Flight Search</a>
+  <a href="#price-tracker" onclick="closeMobile()">Price Tracker</a>
+  <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="#" class="active">Flight Search</a></li>
+    <li><a href="#price-tracker">Price Tracker</a></li>
+    <li><a href="partners.html">Partner Hub</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
+    <button class="btn-outline">Sign In</button>
+    <button class="btn-gold">Get Started</button>
+  </div>
+  <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO SPLIT -->
+<div style="padding-top:100px; padding-bottom:40px; background:var(--cream); text-align:center;">
+  <div class="sec-eyebrow" style="justify-content:center;">Flight Search Engine</div>
+  <h2 class="sec-head" style="margin-bottom:8px;">Search & Compare <em>Luxury Flights</em></h2>
+  <p class="sec-sub" style="margin: 0 auto 30px;">Filter through top air operators, track real-time price trends, and choose your preferred cabin seat.</p>
+</div>
+
+<!-- SEARCH WIDGET -->
+<div class="search-wrap" id="flight-search-dashboard-section" style="margin-top:0;">
+  <div class="search-card">
+    <div class="search-tabs">
+      <button class="stab active" onclick="location.href='#'">Flights</button>
+      <button class="stab" onclick="location.href='buses.html'">Buses</button>
+      <button class="stab" onclick="location.href='trains.html'">Trains</button>
+      <button class="stab" onclick="location.href='hotels.html'">Hotels</button>
+      <button class="stab" onclick="location.href='explore.html'">Explore Guides</button>
+      <button class="stab" onclick="location.href='index.html#packages'">Packages</button>
+    </div>
+    
+    <!-- Flights Search Form -->
+    <div class="sform active" id="flights-tab-sf">
+      <div class="search-row">
+        <div class="sf">
+          <label>From</label>
+          <input type="text" id="flight-origin" value="New York (JFK)" placeholder="Origin city…">
+          <button class="swap-btn hoverable" onclick="swapFlightLocations()" title="Swap cities">⇄</button>
+        </div>
+        <div class="sf"><label>To</label><input type="text" id="flight-dest" value="Paris (CDG)" placeholder="Destination…"></div>
+        <div class="sf"><label>Depart</label><input type="date" id="flight-date-dept"></div>
+        <div class="sf"><label>Return</label><input type="date" id="flight-date-ret"></div>
+        <div class="sf" style="max-width:120px"><label>Class</label><select id="flight-class"><option value="Economy">Economy</option><option value="Business">Business</option><option value="First">First Class</option></select></div>
+        <button class="search-btn2 hoverable" onclick="triggerFlightSearch()">Find Flights</button>
+      </div>
+      <div class="route-chips">
+        <span>Popular:</span>
+        <button class="rchip hoverable" onclick="setRoute('New York (JFK)', 'Paris (CDG)')">JFK ➔ CDG</button>
+        <button class="rchip hoverable" onclick="setRoute('Los Angeles (LAX)', 'Tokyo (NRT)')">LAX ➔ NRT</button>
+        <button class="rchip hoverable" onclick="setRoute('London (LHR)', 'Dubai (DXB)')">LHR ➔ DXB</button>
+        <button class="rchip hoverable" onclick="setRoute('Singapore (SIN)', 'New York (EWR)')">SIN ➔ EWR</button>
+      </div>
+    </div>
+
+    <!-- FLIGHT SEARCH RESULTS DASHBOARD -->
+    <div class="search-dashboard" id="flightSearchDashboard" style="margin-top:40px;">
+      <div class="sd-sidebar">
+        <h3>Filter Results</h3>
+        <div class="filter-group">
+          <h4>Stops</h4>
+          <label class="filter-opt"><input type="checkbox" id="stop-nonstop" checked onchange="filterFlights()"> Non-stop</label>
+          <label class="filter-opt"><input type="checkbox" id="stop-1stop" checked onchange="filterFlights()"> 1 Stop</label>
+          <label class="filter-opt"><input type="checkbox" id="stop-2stop" checked onchange="filterFlights()"> 2+ Stops</label>
+        </div>
+        <div class="filter-group">
+          <h4>Airlines</h4>
+          <label class="filter-opt"><input type="checkbox" class="airline-filter" value="American Airlines" checked onchange="filterFlights()"> American Airlines</label>
+          <label class="filter-opt"><input type="checkbox" class="airline-filter" value="Delta Air Lines" checked onchange="filterFlights()"> Delta Air Lines</label>
+          <label class="filter-opt"><input type="checkbox" class="airline-filter" value="Emirates" checked onchange="filterFlights()"> Emirates</label>
+          <label class="filter-opt"><input type="checkbox" class="airline-filter" value="Singapore Airlines" checked onchange="filterFlights()"> Singapore Airlines</label>
+          <label class="filter-opt"><input type="checkbox" class="airline-filter" value="British Airways" checked onchange="filterFlights()"> British Airways</label>
+          <label class="filter-opt"><input type="checkbox" class="airline-filter" value="Lufthansa" checked onchange="filterFlights()"> Lufthansa</label>
+        </div>
+        <div class="filter-group">
+          <h4>Max Price</h4>
+          <input type="range" id="price-range" min="200" max="5000" value="5000" step="50" oninput="updatePriceFilter(this.value)">
+          <div class="price-range-label">
+            <span>$200</span>
+            <span id="price-range-val" style="font-weight:600;color:var(--gold)">$5,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="sd-main">
+        <div class="sd-sort-bar">
+          <div class="sd-count" id="resultsCount">0 flights found</div>
+          <div class="sd-sorts">
+            <span>Sort by:</span>
+            <button class="sort-btn active hoverable" onclick="sortResults('price', this)">Cheapest</button>
+            <button class="sort-btn hoverable" onclick="sortResults('duration', this)">Fastest</button>
+            <button class="sort-btn hoverable" onclick="sortResults('best', this)">Best</button>
+          </div>
+        </div>
+        <div class="flight-results-list" id="flightResultsList">
+          <div class="no-results">Search for flights to display listing details.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE FLIGHT PRICE TRACKER -->
+<section id="price-tracker" class="tracker-section">
+  <div class="sec-hdr reveal">
+    <div>
+      <div class="sec-eyebrow">Real-Time Tracker</div>
+      <h2 class="sec-head">Watch & Save on<br><em>Flight Fares</em></h2>
+      <p class="sec-sub">Simulating live market quotes. Route prices fluctuation updates live every 8 seconds. Set custom targets to receive drop alerts.</p>
+    </div>
+  </div>
+
+  <div class="tracker-grid" id="trackerGrid">
+    <!-- Dynamic Tracked routes here -->
+  </div>
+
+  <!-- Custom Alert Setup Box -->
+  <div class="custom-tracker-box reveal">
+    <h3>Track a Custom Route</h3>
+    <p>Get notified instantly when flight ticket rates drop below your budget threshold.</p>
+    <div class="ct-form-row">
+      <div class="sf"><label>From</label><input type="text" id="ct-origin" placeholder="e.g. JFK"></div>
+      <div class="sf"><label>To</label><input type="text" id="ct-dest" placeholder="e.g. LHR"></div>
+      <div class="sf"><label>Current Fare</label><input type="number" id="ct-base" placeholder="$500"></div>
+      <div class="sf"><label>Alert Threshold</label><input type="number" id="ct-threshold" placeholder="$450"></div>
+      <button class="search-btn2 hoverable" onclick="addCustomTracker()">Add Tracker</button>
+    </div>
+  </div>
+</section>
+
+<!-- MY BOOKINGS DRAWER -->
+<div class="modal-overlay" id="bookingsDrawer" style="justify-content:flex-end">
+  <div class="modal-content" style="max-width:480px;height:100vh;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px;overflow:hidden">
+    <button class="modal-close hoverable" onclick="closeBookingsDrawer()">&times;</button>
+    <div class="pm-name" style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px">My Bookings</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Manage and cancel your active itineraries</p>
+    <div id="drawer-bookings-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-right:5px">
+      <!-- Bookings list -->
+    </div>
+  </div>
+</div>
+
+<!-- SIMULATED CREDIT CARD PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-content" style="max-width:480px">
+    <button class="modal-close hoverable" onclick="closePaymentModal()">&times;</button>
+    <div class="pm-name" style="margin-bottom:8px;font-family:'Cormorant Garamond',serif;font-size:28px">Secure Checkout</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Simulated payment processor portal</p>
+    
+    <!-- 3D Credit Card Preview -->
+    <div class="payment-card-layout">
+      <div class="pc-card-type" id="preview-type">VISA</div>
+      <div class="pc-chip"></div>
+      <div class="pc-card-no" id="preview-no">•••• •••• •••• ••••</div>
+      <div class="pc-card-meta">
+        <div>
+          <div class="pc-meta-label">Cardholder</div>
+          <div class="pc-meta-val" id="preview-name">YOUR NAME</div>
+        </div>
+        <div style="text-align:right">
+          <div class="pc-meta-label">Expires</div>
+          <div class="pc-meta-val" id="preview-exp">MM/YY</div>
+        </div>
+      </div>
+      
+      <!-- Processing overlay -->
+      <div class="payment-processing-overlay" id="paymentLoading">
+        <div class="pay-spinner"></div>
+        <div class="pay-status-text" id="payStatusText">Contacting Gateway...</div>
+        <div class="pay-status-subtext">Do not refresh or close this window</div>
+      </div>
+    </div>
+    
+    <div class="booking-form" id="paymentForm">
+      <div class="pay-input-field">
+        <label>Card Number</label>
+        <input type="text" id="pay-card-no" placeholder="4111 2222 3333 4444" maxlength="19" oninput="formatCardNumber(this)">
+      </div>
+      <div class="pay-input-field">
+        <label>Cardholder Name</label>
+        <input type="text" id="pay-card-name" placeholder="John Doe" oninput="updateCardName(this.value)">
+      </div>
+      <div class="pay-input-row">
+        <div class="pay-input-field">
+          <label>Expiration Date</label>
+          <input type="text" id="pay-card-exp" placeholder="MM/YY" maxlength="5" oninput="formatCardExpiry(this)">
+        </div>
+        <div class="pay-input-field" style="max-width:110px">
+          <label>CVV / CVC</label>
+          <input type="password" id="pay-card-cvv" placeholder="123" maxlength="4">
+        </div>
+      </div>
+      
+      <div class="pay-input-field" style="margin-top:14px">
+        <label>Promo Code</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="text" id="pay-promo-code" placeholder="e.g. XOXOFLY" style="flex:1;text-transform:uppercase">
+          <button type="button" class="btn-outline hoverable" onclick="applyPromoCode()" style="padding:10px 14px;font-size:12px;height:45px;white-space:nowrap">Apply</button>
+        </div>
+        <span id="promo-status-msg" style="font-size:11px;margin-top:4px;display:block"></span>
+      </div>
+
+      <div id="checkout-amount-summary" style="margin-top:16px;font-size:13px;border-top:1px dashed var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span id="checkout-subtotal" style="font-weight:500">$0.00</span></div>
+        <div id="checkout-discount-row" style="display:none;justify-content:space-between;color:var(--green)"><span>Discount</span><span id="checkout-discount">-$0.00</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;border-top:1px solid var(--border);padding-top:6px;margin-top:4px"><span>Total Amount</span><span id="checkout-total" style="color:var(--rose)">$0.00</span></div>
+      </div>
+
+      <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:14px" id="paySubmitBtn" onclick="submitGatewayPayment()">Authorize Payment ($0.00)</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLIGHT BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-content">
+    <button class="modal-close hoverable" onclick="closeBookingModal()">&times;</button>
+    <div class="pm-name" id="bmTitle" style="margin-bottom:12px;font-family:'Cormorant Garamond',serif;font-size:28px">Confirm Reservation</div>
+    <p id="bmDetails" style="font-size:14px;color:var(--muted);margin-bottom:24px">Flight details</p>
+    
+    <div class="booking-form" id="bookingForm">
+      <div class="booking-form-row">
+        <div class="sf"><label>First Name</label><input type="text" id="bm-fname" placeholder="John"></div>
+        <div class="sf"><label>Last Name</label><input type="text" id="bm-lname" placeholder="Doe"></div>
+      </div>
+      <div class="sf"><label>Email Address</label><input type="email" id="bm-email" placeholder="john.doe@email.com"></div>
+      <div class="booking-form-row">
+        <div class="sf"><label>Passport Number</label><input type="text" id="bm-passport" placeholder="A1234567"></div>
+        <div class="sf">
+          <label>Seat Selection</label>
+          <div style="display:flex;gap:8px;align-items:flex-end">
+            <input type="text" id="bm-seat" readonly placeholder="Click Select" style="flex:1">
+            <button type="button" class="btn-outline hoverable" onclick="openFlightSeatMap()" style="padding:10px 14px;white-space:nowrap;font-size:12px;height:45px">Select Seat</button>
+          </div>
+        </div>
+      </div>
+      <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="confirmTicketBooking()">Purchase Ticket</button>
+    </div>
+
+    <!-- Generated Boarding Pass -->
+    <div class="boarding-pass-wrap" id="boardingPass">
+      <div class="bp-header">
+        <div class="bp-title">XOXO LUXURY BOARDING PASS</div>
+        <div class="bp-class" id="bpClass">FIRST CLASS</div>
+      </div>
+      <div class="bp-body">
+        <div class="bp-item"><span class="bp-lbl">Passenger</span><span class="bp-val" id="bpName">John Doe</span></div>
+        <div class="bp-item"><span class="bp-lbl">Flight No</span><span class="bp-val" id="bpFlight">XO-204</span></div>
+        <div class="bp-item"><span class="bp-lbl">From</span><span class="bp-val" id="bpFrom">NYC</span></div>
+        <div class="bp-item"><span class="bp-lbl">To</span><span class="bp-val" id="bpTo">CDG</span></div>
+        <div class="bp-item"><span class="bp-lbl">Date</span><span class="bp-val" id="bpDate">Aug 17, 2025</span></div>
+        <div class="bp-item"><span class="bp-lbl">Seat</span><span class="bp-val" id="bpSeat">12A</span></div>
+      </div>
+      <div class="bp-footer">
+        <div class="bp-barcode">||| | | |||| || | || | ||| ||</div>
+        <div class="bp-lbl" style="text-align:right">Gate Closes 45m before departure</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLIGHT CABIN SEATING MAP MODAL -->
+<div class="modal-overlay" id="flightSeatModal">
+  <div class="modal-content" style="max-width:550px">
+    <button class="modal-close hoverable" onclick="closeFlightSeatMap()">&times;</button>
+    <div class="pm-name" style="margin-bottom:6px;font-family:'Cormorant Garamond',serif;font-size:28px;text-align:center">Flight Seating Chart</div>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:20px">Select your preferred seat in our luxury aircraft</p>
+    
+    <div class="cabin-container" style="max-height:400px;overflow-y:auto;padding:15px;background:var(--cream);border:1px solid var(--border);border-radius:4px;margin-bottom:20px">
+      <!-- Cockpit design -->
+      <div style="text-align:center;padding:10px;margin-bottom:20px;border-bottom:2px dashed var(--border2);font-weight:700;letter-spacing:2px;font-size:11px;color:var(--muted)">✈ COCKPIT / FRONT</div>
+      <div class="airplane-grid" id="airplaneCabinGrid"></div>
+      <div style="text-align:center;padding:10px;margin-top:20px;border-top:2px dashed var(--border2);font-weight:700;letter-spacing:2px;font-size:11px;color:var(--muted)">REAR GALLEY</div>
+    </div>
+    
+    <div class="seat-legend" style="display:flex;justify-content:center;gap:15px;margin-bottom:20px;font-size:12px;flex-wrap:wrap">
+      <div class="legend-item" style="display:flex;align-items:center;gap:6px"><div class="legend-dot" style="width:12px;height:12px;background:var(--white);border:1px solid var(--border2);border-radius:2px"></div>Available</div>
+      <div class="legend-item" style="display:flex;align-items:center;gap:6px"><div class="legend-dot selected" style="width:12px;height:12px;background:var(--rose);border-radius:2px"></div>Selected</div>
+      <div class="legend-item" style="display:flex;align-items:center;gap:6px"><div class="legend-dot booked" style="width:12px;height:12px;background:var(--border);border-radius:2px"></div>Booked</div>
+      <div class="legend-item" style="display:flex;align-items:center;gap:6px"><div class="legend-dot business" style="width:12px;height:12px;background:rgba(184,147,90,0.15);border:1px solid var(--gold);border-radius:2px"></div>Business ($+150)</div>
+    </div>
+    
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:15px">
+      <div>
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">Selected Seat</div>
+        <div id="cabin-selected-display" style="font-size:16px;font-weight:700;color:var(--ink)">None</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">Seat Fare Addition</div>
+        <div id="cabin-fare-display" style="font-size:16px;font-weight:700;color:var(--rose)">+$0</div>
+      </div>
+      <button class="cta-primary hoverable" onclick="confirmFlightSeatSelection()">Confirm Seat</button>
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+function swapFlightLocations() {
+  const originInput = document.getElementById('flight-origin');
+  const destInput = document.getElementById('flight-dest');
+  const temp = originInput.value;
+  originInput.value = destInput.value;
+  destInput.value = temp;
+}
+
+function setRoute(from, to) {
+  document.getElementById('flight-origin').value = from;
+  document.getElementById('flight-dest').value = to;
+  triggerFlightSearch();
+}
+
+async function triggerFlightSearch() {
+  const origin = document.getElementById('flight-origin').value.trim();
+  const dest = document.getElementById('flight-dest').value.trim();
+  const retDate = document.getElementById('flight-date-ret').value;
+  
+  if (!origin || !dest) {
+    alert("Please enter both Origin and Destination cities.");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/flights?origin=${encodeURIComponent(origin)}&dest=${encodeURIComponent(dest)}`);
+    let rawFlights = await res.json();
+    
+    if (retDate) {
+      activeSearchResults = rawFlights.map(f => ({
+        ...f,
+        price: Math.round(f.price * 1.8), 
+        flightNo: `${f.flightNo} & Inbound ${f.airlineCode}-${Number(f.flightNo.split('-')[1])+1 || 302}`,
+        duration: `${f.duration} (Round-Trip)`,
+        isRoundTrip: true
+      }));
+    } else {
+      activeSearchResults = rawFlights.map(f => ({
+        ...f,
+        isRoundTrip: false
+      }));
+    }
+    
+    document.getElementById('flightSearchDashboard').classList.add('active');
+    document.getElementById('flightSearchDashboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    if (activeSearchResults.length > 0) {
+      const prices = activeSearchResults.map(f => f.price);
+      const maxPrice = Math.max(...prices, 1000);
+      const priceSlider = document.getElementById('price-range');
+      priceSlider.max = maxPrice;
+      priceSlider.value = maxPrice;
+      updatePriceFilter(maxPrice);
+    } else {
+      filterFlights();
+    }
+  } catch (err) {
+    alert('Flight API currently offline. Start the Node backend server.');
+    console.error(err);
+  }
+}
+
+function updatePriceFilter(val) {
+  document.getElementById('price-range-val').innerText = `$${Number(val).toLocaleString()}`;
+  activeSearchFilters.maxPrice = Number(val);
+  filterFlights();
+}
+
+function filterFlights() {
+  activeSearchFilters.stops.nonstop = document.getElementById('stop-nonstop').checked;
+  activeSearchFilters.stops['1stop'] = document.getElementById('stop-1stop').checked;
+  activeSearchFilters.stops['2stop'] = document.getElementById('stop-2stop').checked;
+  
+  const selectedAirlines = [];
+  document.querySelectorAll('.airline-filter:checked').forEach(cb => selectedAirlines.push(cb.value));
+  activeSearchFilters.airlines = selectedAirlines;
+
+  let filtered = activeSearchResults.filter(f => {
+    const stopsStr = f.stops === 0 ? 'nonstop' : (f.stops === 1 ? '1stop' : '2stop');
+    if (!activeSearchFilters.stops[stopsStr]) return false;
+    if (activeSearchFilters.airlines.length > 0 && !activeSearchFilters.airlines.includes(f.airline)) return false;
+    if (f.price > activeSearchFilters.maxPrice) return false;
+    return true;
+  });
+
+  if (currentSort === 'price') {
+    filtered.sort((a, b) => a.price - b.price);
+  } else if (currentSort === 'duration') {
+    filtered.sort((a, b) => a.durMin - b.durMin);
+  } else if (currentSort === 'best') {
+    filtered.sort((a, b) => (a.stops * 150 + a.price + a.durMin / 2) - (b.stops * 150 + b.price + b.durMin / 2));
+  }
+
+  renderFlightResults(filtered);
+}
+
+function sortResults(criterion, button) {
+  document.querySelectorAll('#flightSearchDashboard .sort-btn').forEach(btn => btn.classList.remove('active'));
+  button.classList.add('active');
+  currentSort = criterion;
+  filterFlights();
+}
+
+function renderFlightResults(flights) {
+  const resultsList = document.getElementById('flightResultsList');
+  const resultsCount = document.getElementById('resultsCount');
+  
+  resultsCount.innerText = `${flights.length} flight${flights.length !== 1 ? 's' : ''} found`;
+  resultsList.innerHTML = '';
+
+  if (flights.length === 0) {
+    resultsList.innerHTML = `<div class="no-results">No flights match your filters. Try checking other stops/airlines.</div>`;
+    return;
+  }
+
+  flights.forEach(f => {
+    const isAlerting = isFlightAlertEnabled(f.origin, f.dest);
+    
+    const card = document.createElement('div');
+    card.className = 'flight-card-interactive hoverable';
+    card.innerHTML = `
+      <div class="fc-airline">
+        <div class="fc-logo" style="background:${f.logoColor}">${f.airlineCode}</div>
+        <div>
+          <div class="fc-aname">${f.airline}</div>
+          <div class="fc-aclass">${f.class} · ${f.flightNo}</div>
+        </div>
+      </div>
+      <div class="fc-timeline">
+        <div class="fc-time-block">
+          <div class="fc-time">08:30</div>
+          <div class="fc-iata">${f.origin.split(' (')[1]?.replace(')', '') || 'NYC'}</div>
+        </div>
+        <div class="fc-duration-block">
+          <div class="fc-dur">${f.duration}</div>
+          <div class="fc-line"></div>
+          <div class="fc-stops ${f.stops === 0 ? 'nonstop' : ''}">${f.stops === 0 ? 'Non-stop' : f.stops + ' Stop' + (f.stops > 1 ? 's' : '')}</div>
+        </div>
+        <div class="fc-time-block">
+          <div class="fc-time">16:00</div>
+          <div class="fc-iata">${f.dest.split(' (')[1]?.replace(')', '') || 'PAR'}</div>
+        </div>
+      </div>
+      <div class="fc-price-book">
+        <div class="fc-price">$${f.price}</div>
+        <div class="fc-note">per person</div>
+        <div class="fc-actions">
+          <button class="alert-toggle-btn hoverable ${isAlerting ? 'active' : ''}" onclick="toggleFlightAlert('${f.origin}', '${f.dest}', ${f.price}, this)" title="Toggle Price Alert">🔔</button>
+          <button class="fc-book-btn hoverable" onclick="openBooking('${f.airline} ${f.flightNo} ${f.origin}➔${f.dest}', ${f.price})">Book</button>
+        </div>
+      </div>
+    `;
+    resultsList.appendChild(card);
+  });
+}
+
+function isFlightAlertEnabled(origin, dest) {
+  const o = origin.split(' (')[0].toUpperCase().substring(0,3);
+  const d = dest.split(' (')[0].toUpperCase().substring(0,3);
+  return trackedRoutes.some(r => r.origin.includes(o) && r.dest.includes(d) && r.alertEnabled);
+}
+
+async function toggleFlightAlert(origin, dest, price, button) {
+  const o = origin.split(' (')[0].toUpperCase().substring(0, 3);
+  const d = dest.split(' (')[0].toUpperCase().substring(0, 3);
+  
+  let route = trackedRoutes.find(r => r.origin === o && r.dest === d);
+  if (!route) {
+    const targetPrice = Math.round(price * 0.9);
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/trackers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: String(Date.now()),
+          origin: o,
+          dest: d,
+          basePrice: price,
+          currentPrice: price,
+          targetPrice: targetPrice,
+          history: [price],
+          alertEnabled: true
+        })
+      });
+      if (res.ok) {
+        button.classList.add('active');
+        showBannerNotification("Alert Enabled", `Tracking ${o} ➔ ${d} under $${targetPrice}!`);
+        await loadTrackers();
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  } else {
+    route.alertEnabled = !route.alertEnabled;
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/trackers/${route.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentPrice: route.currentPrice,
+          history: route.history,
+          alertEnabled: route.alertEnabled
+        })
+      });
+      if (res.ok) {
+        button.classList.toggle('active', route.alertEnabled);
+        showBannerNotification(
+          route.alertEnabled ? "Alert Enabled" : "Alert Disabled", 
+          route.alertEnabled ? `Tracking ${o} ➔ ${d}` : `Stopped tracking ${o} ➔ ${d}`
+        );
+        await loadTrackers();
+        filterFlights();
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  }
+}
+
+/* PRICE TRACKER RENDER */
+function renderTrackers() {
+  const trackerGrid = document.getElementById('trackerGrid');
+  if (!trackerGrid) return;
+  trackerGrid.innerHTML = '';
+
+  trackedRoutes.forEach(r => {
+    const width = 100;
+    const height = 30;
+    const padding = 2;
+    
+    let points = '';
+    if (r.history && r.history.length > 1) {
+      const minVal = Math.min(...r.history);
+      const maxVal = Math.max(...r.history);
+      const range = maxVal - minVal === 0 ? 1 : maxVal - minVal;
+      points = r.history.map((val, idx) => {
+        const x = (idx / (r.history.length - 1)) * (width - padding * 2) + padding;
+        const y = height - ((val - minVal) / range) * (height - padding * 2) - padding;
+        return `${x},${y}`;
+      }).join(' ');
+    } else {
+      points = `0,${height/2} ${width},${height/2}`;
+    }
+
+    let trendDir = 'up';
+    let percentChange = '0.0';
+    if (r.history && r.history.length > 1) {
+      const lastPrice = r.history[r.history.length - 1];
+      const prevPrice = r.history[r.history.length - 2];
+      trendDir = lastPrice < prevPrice ? 'down' : 'up';
+      percentChange = ((lastPrice - prevPrice) / prevPrice * 100).toFixed(1);
+    }
+    const changeText = Number(percentChange) > 0 ? `+${percentChange}%` : `${percentChange}%`;
+    const priceColorClass = trendDir === 'down' ? 'down' : 'up';
+
+    const card = document.createElement('div');
+    card.className = 'tracker-card';
+    card.innerHTML = `
+      <div class="tc-top">
+        <div class="tc-route">${r.origin} ➔ ${r.dest}</div>
+        <div class="tc-price-block">
+          <div class="tc-price">$${r.currentPrice}</div>
+          <span class="tc-change ${priceColorClass}">${changeText}</span>
+        </div>
+      </div>
+      <svg class="tc-sparkline" viewBox="0 0 100 30">
+        <polyline class="sparkline-path ${priceColorClass}" points="${points}"></polyline>
+      </svg>
+      <div class="tc-footer">
+        <div class="tc-alert-info">Target Alert: <span>$${r.targetPrice}</span></div>
+        <button class="alert-toggle-btn hoverable ${r.alertEnabled ? 'active' : ''}" onclick="toggleTrackerAlert('${r.id}')">🔔</button>
+      </div>
+    `;
+    trackerGrid.appendChild(card);
+  });
+}
+
+async function toggleTrackerAlert(id) {
+  const route = trackedRoutes.find(r => r.id === id);
+  if (!route) return;
+
+  const toggled = !route.alertEnabled;
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/trackers/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        currentPrice: route.currentPrice,
+        history: route.history,
+        alertEnabled: toggled
+      })
+    });
+    if (res.ok) {
+      showBannerNotification(
+        toggled ? "Alert Enabled" : "Alert Disabled", 
+        toggled ? `Alerts enabled for ${route.origin} ➔ ${route.dest}` : `Alerts disabled for ${route.origin} ➔ ${route.dest}`
+      );
+      await loadTrackers();
+      filterFlights();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function addCustomTracker() {
+  const origin = document.getElementById('ct-origin').value.trim().toUpperCase();
+  const dest = document.getElementById('ct-dest').value.trim().toUpperCase();
+  const current = Number(document.getElementById('ct-base').value);
+  const threshold = Number(document.getElementById('ct-threshold').value);
+
+  if (!origin || !dest || !current || !threshold) {
+    alert("Please fill in all custom tracker fields.");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/trackers`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: String(Date.now()),
+        origin: origin.substring(0,3),
+        dest: dest.substring(0,3),
+        basePrice: current,
+        currentPrice: current,
+        targetPrice: threshold,
+        history: [current],
+        alertEnabled: true
+      })
+    });
+
+    if (res.ok) {
+      document.getElementById('ct-origin').value = '';
+      document.getElementById('ct-dest').value = '';
+      document.getElementById('ct-base').value = '';
+      document.getElementById('ct-threshold').value = '';
+
+      showBannerNotification("Custom Tracker Added", `Tracking fare drops on ${origin.substring(0,3)} ➔ ${dest.substring(0,3)}`);
+      await loadTrackers();
+      filterFlights();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/* FLIGHT TICKET BOOKING FLOW */
+function openBooking(flightDetails, price) {
+  currentBookingFlight = { details: flightDetails, price: price };
+  document.getElementById('bmDetails').innerText = `${flightDetails} | Price: $${price}`;
+  document.getElementById('bookingForm').style.display = 'flex';
+  document.getElementById('boardingPass').style.display = 'none';
+  document.getElementById('bmTitle').innerText = "Confirm Reservation";
+  document.getElementById('bookingModal').classList.add('active');
+}
+
+function closeBookingModal() {
+  document.getElementById('bookingModal').classList.remove('active');
+  currentBookingFlight = null;
+}
+
+let currentBookingFlightData = null;
+
+function confirmTicketBooking() {
+  const fname = document.getElementById('bm-fname').value.trim();
+  const lname = document.getElementById('bm-lname').value.trim();
+  const email = document.getElementById('bm-email').value.trim();
+  const passport = document.getElementById('bm-passport').value.trim();
+  const seat = document.getElementById('bm-seat').value.trim();
+
+  if (!fname || !lname || !email || !passport) {
+    alert("Please fill in passenger information.");
+    return;
+  }
+  if (!seat || seat === "Click Select") {
+    alert("Please select a seat using the Seating Chart.");
+    return;
+  }
+
+  const finalPrice = currentBookingFlight.price + selectedFlightSeatPriceAddition;
+
+  currentBookingFlightData = {
+    flightDetails: `${currentBookingFlight.details} (Seat ${seat})`,
+    price: finalPrice,
+    firstName: fname,
+    lastName: lname,
+    email: email,
+    passport: passport,
+    seat: seat
+  };
+
+  closeBookingModal();
+  openPaymentModal(finalPrice, finalizeFlightBooking);
+}
+
+async function finalizeFlightBooking(transactionId) {
+  const payload = {
+    ...currentBookingFlightData,
+    transactionId: transactionId
+  };
+  if (activePromoDiscount > 0) {
+    const discountAmount = Math.round(payload.price * (activePromoDiscount / 100));
+    payload.price = Math.max(0, payload.price - discountAmount);
+  }
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      document.getElementById('bookingForm').style.display = 'none';
+      document.getElementById('bmTitle').innerText = "Reservation Successful!";
+      
+      document.getElementById('bpName').innerText = `${payload.firstName.toUpperCase()} / ${payload.lastName.toUpperCase()}`;
+      document.getElementById('bpSeat').innerText = payload.seat;
+      
+      const details = payload.flightDetails;
+      let flightNo = "XO-204";
+      let fromCode = "JFK";
+      let toCode = "CDG";
+      
+      if (details.includes('➔')) {
+        const route = details.split('➔');
+        const fromPart = route[0].split(' ');
+        fromCode = fromPart[fromPart.length - 1].replace('(', '').replace(')', '').substring(0,3);
+        toCode = route[1].replace('(', '').replace(')', '').substring(0,3);
+      }
+      
+      const flightMatch = details.match(/[A-Z]{2}-\d+/);
+      if (flightMatch) flightNo = flightMatch[0];
+
+      document.getElementById('bpFlight').innerText = flightNo;
+      document.getElementById('bpFrom').innerText = fromCode;
+      document.getElementById('bpTo').innerText = toCode;
+      document.getElementById('bpClass').innerText = details.includes('Business') ? 'BUSINESS CLASS' : (details.includes('First') ? 'FIRST CLASS' : 'ECONOMY');
+
+      document.getElementById('boardingPass').style.display = 'block';
+      document.getElementById('bookingModal').classList.add('active'); // Re-open to show boarding pass!
+      
+      showBannerNotification("Booking Confirmed!", `Successfully booked ${flightNo} for ${payload.firstName} ${payload.lastName}.`);
+
+      document.getElementById('bm-fname').value = '';
+      document.getElementById('bm-lname').value = '';
+      document.getElementById('bm-email').value = '';
+      document.getElementById('bm-passport').value = '';
+      document.getElementById('bm-seat').value = '';
+      selectedFlightSeat = null;
+      selectedFlightSeatPriceAddition = 0;
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/* FLIGHTS interactive seat mapping */
+let selectedCabinSeat = null;
+let selectedCabinSeatFareAddition = 0;
+
+function openFlightSeatMap() {
+  selectedCabinSeat = null;
+  selectedCabinSeatFareAddition = 0;
+  document.getElementById('cabin-selected-display').innerText = 'None';
+  document.getElementById('cabin-fare-display').innerText = '+$0';
+  
+  renderFlightSeatGrid();
+  document.getElementById('flightSeatModal').classList.add('active');
+}
+
+function closeFlightSeatMap() {
+  document.getElementById('flightSeatModal').classList.remove('active');
+}
+
+function renderFlightSeatGrid() {
+  const grid = document.getElementById('airplaneCabinGrid');
+  grid.innerHTML = '';
+  
+  const cols = ['A', 'B', 'C', 'Aisle', 'D', 'E', 'F'];
+  
+  cols.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'airplane-seat aisle-label';
+    el.innerText = c === 'Aisle' ? '' : c;
+    grid.appendChild(el);
+  });
+  
+  const mockBooked = ['A4', 'B8', 'C12', 'F2', 'D5', 'E14', 'F19', 'A18', 'C6', 'D10'];
+  
+  for (let r = 1; r <= 20; r++) {
+    const isBusiness = r <= 3;
+    
+    cols.forEach((c, cIdx) => {
+      if (c === 'Aisle') {
+        const aisle = document.createElement('div');
+        aisle.className = 'airplane-seat aisle-label';
+        aisle.innerText = r;
+        grid.appendChild(aisle);
+        return;
+      }
+      
+      const seatId = c + r;
+      const isBooked = mockBooked.includes(seatId);
+      
+      const seat = document.createElement('div');
+      seat.className = `airplane-seat hoverable available ${isBusiness ? 'business' : ''} ${isBooked ? 'booked' : ''}`;
+      seat.innerText = seatId;
+      
+      if (!isBooked) {
+        seat.addEventListener('click', () => {
+          document.querySelectorAll('.airplane-seat.selected').forEach(s => s.classList.remove('selected'));
+          seat.classList.add('selected');
+          
+          selectedCabinSeat = seatId;
+          selectedCabinSeatFareAddition = isBusiness ? 150 : 0;
+          
+          document.getElementById('cabin-selected-display').innerText = seatId;
+          document.getElementById('cabin-fare-display').innerText = `+$${selectedCabinSeatFareAddition}`;
+        });
+      }
+      
+      grid.appendChild(seat);
+    });
+  }
+}
+
+function confirmFlightSeatSelection() {
+  if (!selectedCabinSeat) {
+    alert("Please select a seat to confirm.");
+    return;
+  }
+  
+  document.getElementById('bm-seat').value = selectedCabinSeat;
+  selectedFlightSeat = selectedCabinSeat;
+  selectedFlightSeatPriceAddition = selectedCabinSeatFareAddition;
+  
+  if (currentBookingFlight) {
+    const subtotal = currentBookingFlight.price + selectedFlightSeatPriceAddition;
+    document.getElementById('bmDetails').innerText = `${currentBookingFlight.details} | Seat: ${selectedFlightSeat} | Price: $${subtotal}`;
+  }
+  
+  closeFlightSeatMap();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOXO — Co-Travelers Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="index.html#packages" onclick="closeMobile()">Packages</a>
+  <a href="flights.html" onclick="closeMobile()">Flight Search</a>
+  <a href="#" onclick="closeMobile()">Partner Hub</a>
+  <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="flights.html">Flight Search</a></li>
+    <li><a href="#" class="active">Partner Hub</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
+    <button class="btn-outline">Sign In</button>
+    <button class="btn-gold">Get Started</button>
+  </div>
+  <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO SPLIT -->
+<div style="padding-top:100px; padding-bottom:40px; background:var(--cream); text-align:center;">
+  <div class="sec-eyebrow" style="justify-content:center;">Co-Travelers Network</div>
+  <h2 class="sec-head" style="margin-bottom:8px;">Find Your Perfect <em>Travel Partner</em></h2>
+  <p class="sec-sub" style="margin: 0 auto 30px;">Match with wanderers going to the same locations. Filter by age, style, or gender, read profiles, and chat instantly.</p>
+</div>
+
+<!-- TRAVEL PARTNER FINDER -->
+<section id="partner-hub" style="padding-top:0;">
+  <!-- Partner Filters -->
+  <div class="partner-filters reveal">
+    <div class="sf"><label>Destination</label><select id="pf-dest" onchange="filterPartners()"><option value="All">All Locations</option><option value="Bali">Bali, Indonesia</option><option value="Swiss Alps">Swiss Alps</option><option value="Tokyo">Tokyo, Japan</option><option value="Rome">Rome, Italy</option><option value="Santorini">Santorini, Greece</option><option value="Dubai">Dubai, UAE</option></select></div>
+    <div class="sf"><label>Travel Style</label><select id="pf-style" onchange="filterPartners()"><option value="All">All Styles</option><option value="Backpacker">Backpacker</option><option value="Adventure">Adventure</option><option value="Luxury">Luxury</option><option value="Culture">Culture</option></select></div>
+    <div class="sf"><label>Gender</label><select id="pf-gender" onchange="filterPartners()"><option value="All">All Genders</option><option value="Female">Female</option><option value="Male">Male</option></select></div>
+    <div class="sf"><label>Online Status</label><select id="pf-status" onchange="filterPartners()"><option value="All">All Users</option><option value="online">Online Now</option></select></div>
+  </div>
+
+  <div class="partner-grid" id="partnerGrid">
+    <!-- Partner Cards rendered dynamically -->
+  </div>
+</section>
+
+<!-- MY BOOKINGS DRAWER -->
+<div class="modal-overlay" id="bookingsDrawer" style="justify-content:flex-end">
+  <div class="modal-content" style="max-width:480px;height:100vh;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px;overflow:hidden">
+    <button class="modal-close hoverable" onclick="closeBookingsDrawer()">&times;</button>
+    <div class="pm-name" style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px">My Bookings</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Manage and cancel your active itineraries</p>
+    <div id="drawer-bookings-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-right:5px">
+      <!-- Bookings list -->
+    </div>
+  </div>
+</div>
+
+<!-- CONNECT / PROFILE DETAILS MODAL -->
+<div class="modal-overlay" id="partnerModal">
+  <div class="modal-content">
+    <button class="modal-close hoverable" onclick="closePartnerModal()">&times;</button>
+    <div class="pm-top">
+      <img src="" class="pm-avatar" id="pmAvatar" alt="avatar">
+      <div class="pm-name" id="pmName">Name</div>
+      <div class="pm-age-gen" id="pmAgeGen">Age / Gender</div>
+    </div>
+    <div class="pm-grid">
+      <div class="pm-info-block">
+        <h4>Target Destination</h4>
+        <p id="pmDest">Destination</p>
+      </div>
+      <div class="pm-info-block">
+        <h4>Travel Period</h4>
+        <p id="pmDates">Dates</p>
+      </div>
+      <div class="pm-info-block">
+        <h4>Travel Style</h4>
+        <p id="pmStyle">Style</p>
+      </div>
+      <div class="pm-info-block">
+        <h4>Matching Score</h4>
+        <p id="pmMatch" style="font-weight:600;color:var(--teal)">95% Match</p>
+      </div>
+    </div>
+    <div class="pm-info-block" style="margin-bottom:20px">
+      <h4>Interests</h4>
+      <p id="pmInterests" style="font-size:13px;color:var(--gold);font-weight:500;margin-top:2px">hiking, travel</p>
+    </div>
+    <div class="pm-bio" id="pmBio">Bio text...</div>
+    <button class="cta-primary hoverable" style="width:100%;justify-content:center" onclick="sendConnectionRequest()">Send Connection Request</button>
+  </div>
+</div>
+
+<!-- FLOATING CHAT WIDGET -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-header">
+    <div class="ch-user">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80" class="ch-avatar" id="chAvatar" alt="avatar">
+      <div class="ch-info">
+        <div class="ch-name" id="chName">Partner Name</div>
+        <div class="ch-status"><span class="ch-status-dot"></span>Online</div>
+      </div>
+    </div>
+    <button class="chat-close-btn hoverable" onclick="closeChat()">&times;</button>
+  </div>
+  
+  <div class="chat-history" id="chatHistory">
+    <!-- Chat bubbles -->
+  </div>
+  
+  <!-- Typing Indicator bubble -->
+  <div class="typing-indicator" id="chatTypingIndicator">
+    <div class="typing-dots"><span></span><span></span><span></span></div>
+  </div>
+  
+  <div class="chat-input-area">
+    <button class="chat-emoji-btn hoverable" onclick="toggleEmojiTray()">☺</button>
+    <input type="text" class="chat-input" id="chatInput" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+    <button class="chat-send-btn hoverable" onclick="sendChatMessage()">➔</button>
+    
+    <!-- Emoji tray -->
+    <div class="emoji-tray" id="emojiTray">
+      <span class="emoji-item hoverable" onclick="insertEmoji('✈')">✈</span>
+      <span class="emoji-item hoverable" onclick="insertEmoji('🌴')">🌴</span>
+      <span class="emoji-item hoverable" onclick="insertEmoji('🏔')">🏔</span>
+      <span class="emoji-item hoverable" onclick="insertEmoji('☺')">☺</span>
+      <span class="emoji-item hoverable" onclick="insertEmoji('☀')">☀</span>
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+/* CO-TRAVELER HUB RENDERING */
+function renderPartners(partners) {
+  const grid = document.getElementById('partnerGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  if (partners.length === 0) {
+    grid.innerHTML = `<div class="no-results" style="grid-column: span 3">No travelers match your filters. Try adjusting query fields.</div>`;
+    return;
+  }
+
+  partners.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'partner-card reveal';
+    card.innerHTML = `
+      <div class="pc-top">
+        <div class="pc-avatar-wrap">
+          <img src="${p.avatar}" class="pc-avatar" alt="${p.name}">
+          <span class="pc-status ${p.status === 'online' ? 'online' : ''}"></span>
+        </div>
+        <div class="pc-meta">
+          <div class="pc-name">${p.name}</div>
+          <div class="pc-dest-dates">➔ ${p.dest}</div>
+        </div>
+      </div>
+      <div class="pc-chips">
+        <span class="pchip">${p.style}</span>
+        ${p.interests.map(int => `<span class="pchip">${int}</span>`).join('')}
+        <span class="pchip" style="background:var(--gold3);font-weight:600">${p.match}% Match</span>
+      </div>
+      <div class="pc-bio">${p.bio}</div>
+      <div class="pc-foot">
+        <div class="pc-age-gen">${p.age} years · ${p.gender}</div>
+        <div class="pc-btns">
+          <button class="pc-btn pc-btn-outline hoverable" onclick="openPartnerModal(${p.id})">Connect</button>
+          <button class="pc-btn pc-btn-solid hoverable" onclick="openChat(${p.id})">Chat</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+async function filterPartners() {
+  const dest = document.getElementById('pf-dest').value;
+  const style = document.getElementById('pf-style').value;
+  const gender = document.getElementById('pf-gender').value;
+  const onlineOnly = document.getElementById('pf-status').value === 'online';
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/partners?dest=${dest}&style=${style}&gender=${gender}&online=${onlineOnly}`);
+    const partners = await res.json();
+    renderPartners(partners);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/* PARTNER CONNECT MODAL */
+let currentModalPartnerId = null;
+
+function openPartnerModal(id) {
+  const partner = partnersList.find(p => p.id === id);
+  if (!partner) return;
+
+  currentModalPartnerId = id;
+  document.getElementById('pmAvatar').src = partner.avatar;
+  document.getElementById('pmName').innerText = partner.name;
+  document.getElementById('pmAgeGen').innerText = `${partner.age} years old · ${partner.gender}`;
+  document.getElementById('pmDest').innerText = partner.dest;
+  document.getElementById('pmDates').innerText = partner.dates;
+  document.getElementById('pmStyle').innerText = partner.style;
+  document.getElementById('pmMatch').innerText = `${partner.match}% Match`;
+  document.getElementById('pmInterests').innerText = partner.interests.join(', ');
+  document.getElementById('pmBio').innerText = partner.bio;
+
+  document.getElementById('partnerModal').classList.add('active');
+}
+
+function closePartnerModal() {
+  document.getElementById('partnerModal').classList.remove('active');
+}
+
+function sendConnectionRequest() {
+  const partner = partnersList.find(p => p.id === currentModalPartnerId);
+  if (partner) {
+    showBannerNotification("Request Sent!", `Your connection request has been sent to ${partner.name}.`);
+    closePartnerModal();
+  }
+}
+
+/* REAL-TIME SOCKET CHAT INTERFACE */
+async function openChat(id) {
+  const partner = partnersList.find(p => p.id === id);
+  if (!partner) return;
+
+  activeChatPartner = partner;
+  
+  document.getElementById('chAvatar').src = partner.avatar;
+  document.getElementById('chName').innerText = partner.name;
+  
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/chats/${id}`);
+    const history = await res.json();
+    
+    const historyContainer = document.getElementById('chatHistory');
+    historyContainer.innerHTML = '';
+    
+    if (history.length === 0) {
+      const defaultMsgs = [
+        { sender: 'partner', text: `Hi! I noticed we both are traveling to ${activeChatPartner.destKey}!`, time: '10:04 AM' },
+        { sender: 'partner', text: `My style is ${activeChatPartner.style.toLowerCase()} travel. Are you looking to group up on some tours?`, time: '10:05 AM' }
+      ];
+      defaultMsgs.forEach(m => {
+        appendMessageElement(m.sender, m.text, m.time);
+        ws.send(JSON.stringify({
+          type: 'chat_message',
+          partnerId: id,
+          text: m.text,
+          sender: 'partner',
+          time: m.time
+        }));
+      });
+    } else {
+      history.forEach(m => appendMessageElement(m.sender, m.text, m.time));
+    }
+    
+    document.getElementById('chatWidget').classList.add('active');
+    document.getElementById('chatInput').focus();
+    scrollToBottom();
+  } catch (err) {
+    console.error('Error fetching chat history:', err);
+  }
+}
+
+function closeChat() {
+  document.getElementById('chatWidget').classList.remove('active');
+  activeChatPartner = null;
+}
+
+function appendMessageElement(sender, text, time) {
+  const historyContainer = document.getElementById('chatHistory');
+  const bubble = document.createElement('div');
+  bubble.className = `chat-bubble ${sender === 'user' ? 'sent' : 'received'}`;
+  bubble.innerHTML = `
+    ${text}
+    <div class="chat-time">${time}</div>
+  `;
+  historyContainer.appendChild(bubble);
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || !activeChatPartner) return;
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify({
+      type: 'chat_message',
+      partnerId: activeChatPartner.id,
+      text: text,
+      sender: 'user',
+      time: timeStr
+    }));
+  } else {
+    appendMessageElement('user', text, timeStr);
+    scrollToBottom();
+  }
+
+  input.value = '';
+}
+
+function scrollToBottom() {
+  const historyContainer = document.getElementById('chatHistory');
+  historyContainer.scrollTop = historyContainer.scrollHeight;
+}
+
+function toggleEmojiTray() {
+  document.getElementById('emojiTray').classList.toggle('active');
+}
+
+function insertEmoji(emoji) {
+  const input = document.getElementById('chatInput');
+  input.value += emoji;
+  document.getElementById('emojiTray').classList.remove('active');
+  input.focus();
+}
+</script>
+</body>
+</html>
