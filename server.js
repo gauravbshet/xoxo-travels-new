@@ -323,6 +323,122 @@ app.delete('/api/train-bookings/:id', async (req, res) => {
   }
 });
 
+// --- ADMIN INVENTORY MANAGEMENT ENDPOINTS ---
+
+// Flights
+app.post('/api/flights', async (req, res) => {
+  try {
+    const result = await db.insertFlight(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Flight added successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/flights/:id', async (req, res) => {
+  try {
+    await db.deleteFlight(Number(req.params.id));
+    res.json({ success: true, message: 'Flight deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Buses
+app.post('/api/buses', async (req, res) => {
+  try {
+    const result = await db.insertBus(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Bus added successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/buses/:id', async (req, res) => {
+  try {
+    await db.deleteBus(Number(req.params.id));
+    res.json({ success: true, message: 'Bus deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Trains
+app.post('/api/trains', async (req, res) => {
+  try {
+    const result = await db.insertTrain(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Train added successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/trains/:id', async (req, res) => {
+  try {
+    await db.deleteTrain(Number(req.params.id));
+    res.json({ success: true, message: 'Train deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Hotels
+app.post('/api/hotels', async (req, res) => {
+  try {
+    const result = await db.insertHotel(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Hotel added successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/hotels/:id', async (req, res) => {
+  try {
+    await db.deleteHotel(Number(req.params.id));
+    res.json({ success: true, message: 'Hotel deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Explore Places
+app.post('/api/explore/places', async (req, res) => {
+  try {
+    const result = await db.insertExplorePlace(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Explore place added successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/explore/places/:id', async (req, res) => {
+  try {
+    await db.deleteExplorePlace(Number(req.params.id));
+    res.json({ success: true, message: 'Explore place deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Explore Restaurants
+app.post('/api/explore/restaurants', async (req, res) => {
+  try {
+    const result = await db.insertExploreRestaurant(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Restaurant added successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/explore/restaurants/:id', async (req, res) => {
+  try {
+    await db.deleteExploreRestaurant(Number(req.params.id));
+    res.json({ success: true, message: 'Restaurant deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Setup HTTP server
 const server = http.createServer(app);
 

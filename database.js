@@ -800,6 +800,62 @@ async function getExploreRestaurants(city) {
   return await dbAll(query, params);
 }
 
+/* ADMIN INVENTORY MANAGEMENT DATABASE CONTROLLERS */
+
+async function insertFlight(f) {
+  const sql = `INSERT INTO flights (airline, airlineCode, logoColor, flightNo, origin, dest, price, duration, durMin, stops, class, date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [f.airline, f.airlineCode, f.logoColor, f.flightNo, f.origin, f.dest, f.price, f.duration, f.durMin, f.stops, f.class, f.date]);
+}
+
+async function deleteFlight(id) {
+  return await dbRun('DELETE FROM flights WHERE id = ?', [id]);
+}
+
+async function insertBus(b) {
+  const sql = `INSERT INTO buses (operator, type, origin, dest, price, duration, departureTime, arrivalTime, rating, bookedSeats) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [b.operator, b.type, b.origin, b.dest, b.price, b.duration, b.departureTime, b.arrivalTime, b.rating || 5.0, b.bookedSeats || '']);
+}
+
+async function deleteBus(id) {
+  return await dbRun('DELETE FROM buses WHERE id = ?', [id]);
+}
+
+async function insertTrain(t) {
+  const sql = `INSERT INTO trains (name, trainNo, type, origin, dest, price, duration, departureTime, arrivalTime, rating, bookedBerths) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [t.name, t.trainNo, t.type, t.origin, t.dest, t.price, t.duration, t.departureTime, t.arrivalTime, t.rating || 5.0, t.bookedBerths || '']);
+}
+
+async function deleteTrain(id) {
+  return await dbRun('DELETE FROM trains WHERE id = ?', [id]);
+}
+
+async function insertHotel(h) {
+  const sql = `INSERT INTO hotels (name, location, price, rating, userRating, image, amenities, description, roomsAvailable) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [h.name, h.location, h.price, h.rating || 5, h.userRating || 5.0, h.image || '', h.amenities || '', h.description || '', h.roomsAvailable || 10]);
+}
+
+async function deleteHotel(id) {
+  return await dbRun('DELETE FROM hotels WHERE id = ?', [id]);
+}
+
+async function insertExplorePlace(p) {
+  const sql = `INSERT INTO famous_places (city, name, image, rating, category, description) VALUES (?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [p.city, p.name, p.image || '', p.rating || 5.0, p.category || '', p.description || '']);
+}
+
+async function deleteExplorePlace(id) {
+  return await dbRun('DELETE FROM famous_places WHERE id = ?', [id]);
+}
+
+async function insertExploreRestaurant(r) {
+  const sql = `INSERT INTO restaurants (city, name, image, rating, cuisine, priceRange, description) VALUES (?, ?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [r.city, r.name, r.image || '', r.rating || 5.0, r.cuisine || '', r.priceRange || '$$', r.description || '']);
+}
+
+async function deleteExploreRestaurant(id) {
+  return await dbRun('DELETE FROM restaurants WHERE id = ?', [id]);
+}
+
 module.exports = {
   getFlights,
   insertBooking,
@@ -832,5 +888,20 @@ module.exports = {
   getTrainBookings,
   cancelTrainBooking,
   getExplorePlaces,
-  getExploreRestaurants
+  getExploreRestaurants,
+  
+  // Admin controllers
+  insertFlight,
+  deleteFlight,
+  insertBus,
+  deleteBus,
+  insertTrain,
+  deleteTrain,
+  insertHotel,
+  deleteHotel,
+  insertExplorePlace,
+  deleteExplorePlace,
+  insertExploreRestaurant,
+  deleteExploreRestaurant
 };
+

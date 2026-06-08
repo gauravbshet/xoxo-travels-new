@@ -813,3 +813,301 @@ footer{background:var(--ink2);padding:70px 5vw 36px;border-top:1px solid rgba(25
   margin-top: 6px;
 }
 .bd-card-type.train { background: rgba(184, 147, 90, 0.15); color: var(--gold); }
+
+/* --- ADMIN DASHBOARD PREMIUM STYLES --- */
+.admin-container {
+  max-width: 1200px;
+  margin: 120px auto 60px auto;
+  padding: 0 24px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.admin-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.admin-logout-btn {
+  background: transparent;
+  border: 1px solid var(--rose);
+  color: var(--rose);
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.admin-logout-btn:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+
+/* Analytics Stats Grid */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.admin-stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.admin-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow);
+}
+.admin-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gold);
+}
+.admin-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.admin-stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+}
+.admin-stat-sub {
+  font-size: 11px;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+/* Navigation Tabs */
+.admin-nav-tabs {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.admin-tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s;
+}
+.admin-tab-btn:hover {
+  color: var(--ink);
+}
+.admin-tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* Tab Panels */
+.admin-tab-panel {
+  display: none;
+}
+.admin-tab-panel.active {
+  display: block;
+}
+
+/* Inventory List Grid & Form View */
+.admin-workspace {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .admin-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-form-card {
+  background: var(--cream2);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 4px;
+}
+.admin-form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+}
+
+.admin-input-group {
+  margin-bottom: 16px;
+}
+.admin-input-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.admin-input-group input,
+.admin-input-group select,
+.admin-input-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border2);
+  background: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  border-radius: 2px;
+  transition: border-color 0.3s;
+}
+.admin-input-group input:focus,
+.admin-input-group select:focus,
+.admin-input-group textarea:focus {
+  border-color: var(--gold);
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Admin Data Table */
+.admin-table-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+.admin-table th {
+  background: var(--cream2);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+.admin-table tr:hover td {
+  background: rgba(184, 147, 90, 0.03);
+}
+
+.admin-action-btn {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--ink);
+  padding: 6px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.admin-action-btn:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+.admin-action-btn.delete-btn:hover {
+  background: var(--rose);
+  color: var(--white);
+  border-color: var(--rose);
+}
+
+/* Secure Login Page Overlay */
+.admin-login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+.admin-login-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  border-radius: 4px;
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+  text-align: center;
+}
+.admin-login-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.admin-login-logo span {
+  color: var(--gold);
+}
+.admin-login-title {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.admin-login-error {
+  background: rgba(227, 24, 55, 0.1);
+  color: var(--rose);
+  font-size: 12px;
+  padding: 10px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  display: none;
+}
+

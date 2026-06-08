@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOXO — Luxury Admin Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body style="background: var(--cream);">
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- SECURE ADMIN SIGN-IN OVERLAY -->
+<div class="admin-login-overlay" id="adminLoginOverlay">
+  <div class="admin-login-card">
+    <div class="admin-login-logo">XO<span>XO</span></div>
+    <div class="admin-login-title">Luxury Travel Hub — Admin Gateway</div>
+    <div class="admin-login-error" id="loginErrorMsg">Incorrect password, please try again.</div>
+    <div class="booking-form" style="margin-top:0">
+      <div class="sf" style="margin-bottom:14px">
+        <label>Admin Username</label>
+        <input type="text" id="adminUsername" placeholder="e.g. admin" value="admin" style="width:100%">
+      </div>
+      <div class="sf" style="margin-bottom:20px">
+        <label>Security Password</label>
+        <input type="password" id="adminPassword" placeholder="••••••••" style="width:100%" onkeydown="if(event.key==='Enter')attemptLogin()">
+      </div>
+      <button class="cta-primary hoverable" style="width:100%;justify-content:center" onclick="attemptLogin()">Authorize Session</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="flights.html">Flights</a></li>
+    <li><a href="buses.html">Buses</a></li>
+    <li><a href="trains.html">Trains</a></li>
+    <li><a href="hotels.html">Hotels</a></li>
+    <li><a href="explore.html">Explore</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="admin-logout-btn hoverable" onclick="logoutAdmin()">Sign Out</button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="admin-container">
+  
+  <div class="admin-header">
+    <div>
+      <div class="admin-title">Admin Dashboard</div>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px">Welcome back, Administrator. Manage global bookings and travel database records.</p>
+    </div>
+  </div>
+
+  <!-- STATS ANALYTICS -->
+  <div class="admin-stats-grid">
+    <div class="admin-stat-card">
+      <div class="admin-stat-label">Total Bookings</div>
+      <div class="admin-stat-value" id="stat-bookings">0</div>
+      <div class="admin-stat-sub">Across all services</div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="admin-stat-label">Estimated Revenue</div>
+      <div class="admin-stat-value" id="stat-revenue">$0</div>
+      <div class="admin-stat-sub">Authorized checkouts</div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="admin-stat-label">Flights Active</div>
+      <div class="admin-stat-value" id="stat-flights">0</div>
+      <div class="admin-stat-sub">In database</div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="admin-stat-label">Hotels Active</div>
+      <div class="admin-stat-value" id="stat-hotels">0</div>
+      <div class="admin-stat-sub">In database</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <div class="admin-nav-tabs">
+    <button class="admin-tab-btn active hoverable" onclick="switchAdminTab('tab-bookings', this)">Bookings Manager</button>
+    <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-flights', this)">Flights</button>
+    <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-hotels', this)">Hotels</button>
+    <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-buses-trains', this)">Buses & Trains</button>
+    <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-explore', this)">Explore Guides</button>
+  </div>
+
+  <!-- TAB PANELS -->
+  
+  <!-- 1. Bookings Manager Tab -->
+  <div class="admin-tab-panel active" id="tab-bookings">
+    <div class="admin-table-card">
+      <div class="admin-form-title" style="padding:20px 24px;margin-bottom:0">Active Passenger Reservations</div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Service</th>
+              <th>Details</th>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Reference</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-bookings-rows">
+            <!-- Dynamically populated rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Flights Inventory Tab -->
+  <div class="admin-tab-panel" id="tab-flights">
+    <div class="admin-workspace">
+      <!-- Add Flight Form -->
+      <div class="admin-form-card">
+        <div class="admin-form-title">Add Flight Ticket</div>
+        <div class="admin-input-group">
+          <label>Airline Operator</label>
+          <input type="text" id="f-airline" placeholder="e.g. American Airlines">
+        </div>
+        <div class="admin-row">
+          <div class="admin-input-group">
+            <label>Airline Code</label>
+            <input type="text" id="f-code" placeholder="e.g. AA">
+          </div>
+          <div class="admin-input-group">
+            <label>Flight No</label>
+            <input type="text" id="f-no" placeholder="e.g. AA-402">
+          </div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-input-group">
+            <label>Origin</label>
+            <input type="text" id="f-origin" placeholder="e.g. New York (JFK)">
+          </div>
+          <div class="admin-input-group">
+            <label>Destination</label>
+            <input type="text" id="f-dest" placeholder="e.g. Paris (CDG)">
+          </div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-input-group">
+            <label>Price ($)</label>
+            <input type="number" id="f-price" placeholder="e.g. 450">
+          </div>
+          <div class="admin-input-group">
+            <label>Stops</label>
+            <select id="f-stops">
+              <option value="0">Non-stop</option>
+              <option value="1">1 Stop</option>
+              <option value="2">2 Stops</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-input-group">
+            <label>Duration</label>
+            <input type="text" id="f-duration" placeholder="e.g. 7h 45m">
+          </div>
+          <div class="admin-input-group">
+            <label>Cabin Class</label>
+            <select id="f-class">
+              <option value="Economy">Economy</option>
+              <option value="Business">Business</option>
+              <option value="First">First</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-input-group">
+          <label>Departure Date</label>
+          <input type="text" id="f-date" placeholder="e.g. Aug 17, 2025">
+        </div>
+        <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="createFlight()">Save Flight Listing</button>
+      </div>
+
+      <!-- Flights List Table -->
+      <div class="admin-table-card">
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Airline</th>
+                <th>Flight No</th>
+                <th>Route</th>
+                <th>Price</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-flights-rows">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Hotels Inventory Tab -->
+  <div class="admin-tab-panel" id="tab-hotels">
+    <div class="admin-workspace">
+      <!-- Add Hotel Form -->
+      <div class="admin-form-card">
+        <div class="admin-form-title">Add Luxury Hotel</div>
+        <div class="admin-input-group">
+          <label>Hotel Name</label>
+          <input type="text" id="h-name" placeholder="e.g. The Plaza Hotel">
+        </div>
+        <div class="admin-input-group">
+          <label>Location City</label>
+          <input type="text" id="h-location" placeholder="e.g. Paris">
+        </div>
+        <div class="admin-row">
+          <div class="admin-input-group">
+            <label>Price ($/Night)</label>
+            <input type="number" id="h-price" placeholder="e.g. 350">
+          </div>
+          <div class="admin-input-group">
+            <label>Star Rating</label>
+            <select id="h-rating">
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-input-group">
+            <label>Rooms Count</label>
+            <input type="number" id="h-rooms" value="10">
+          </div>
+          <div class="admin-input-group">
+            <label>Amenities (Comma Sep)</label>
+            <input type="text" id="h-amenities" placeholder="e.g. WiFi,Pool,Spa,Gym">
+          </div>
+        </div>
+        <div class="admin-input-group">
+          <label>Image URL</label>
+          <input type="text" id="h-image" placeholder="https://images.unsplash.com/photo-...">
+        </div>
+        <div class="admin-input-group">
+          <label>Description Details</label>
+          <textarea id="h-desc" rows="3" placeholder="Describe the boutique styling and views..."></textarea>
+        </div>
+        <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="createHotel()">Save Hotel Listing</button>
+      </div>
+
+      <!-- Hotels List Table -->
+      <div class="admin-table-card">
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Hotel Name</th>
+                <th>Location</th>
+                <th>Price</th>
+                <th>Rating</th>
+                <th>Rooms</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-hotels-rows">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Buses & Trains Inventory Tab -->
+  <div class="admin-tab-panel" id="tab-buses-trains">
+    <div class="admin-workspace">
+      <!-- Forms Column -->
+      <div style="display:flex; flex-direction:column; gap:28px">
+        <!-- Bus Form -->
+        <div class="admin-form-card">
+          <div class="admin-form-title">Add Coach Bus</div>
+          <div class="admin-input-group">
+            <label>Bus Operator</label>
+            <input type="text" id="b-operator" placeholder="e.g. Orange Travels">
+          </div>
+          <div class="admin-input-group">
+            <label>Bus Type</label>
+            <input type="text" id="b-type" placeholder="e.g. AC Multi-Axle Sleeper">
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Origin</label>
+              <input type="text" id="b-origin" placeholder="e.g. Boston (BOS)">
+            </div>
+            <div class="admin-input-group">
+              <label>Destination</label>
+              <input type="text" id="b-dest" placeholder="e.g. New York (NYC)">
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Price ($)</label>
+              <input type="number" id="b-price" placeholder="e.g. 45">
+            </div>
+            <div class="admin-input-group">
+              <label>Duration</label>
+              <input type="text" id="b-duration" placeholder="e.g. 4h 30m">
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Departure</label>
+              <input type="text" id="b-dept" placeholder="08:00 AM">
+            </div>
+            <div class="admin-input-group">
+              <label>Arrival</label>
+              <input type="text" id="b-arr" placeholder="12:15 PM">
+            </div>
+          </div>
+          <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="createBus()">Save Bus Route</button>
+        </div>
+
+        <!-- Train Form -->
+        <div class="admin-form-card">
+          <div class="admin-form-title">Add Train Route</div>
+          <div class="admin-input-group">
+            <label>Train Name</label>
+            <input type="text" id="t-name" placeholder="e.g. Gatimaan Express">
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Train No</label>
+              <input type="text" id="t-no" placeholder="e.g. 12050">
+            </div>
+            <div class="admin-input-group">
+              <label>Train Type</label>
+              <input type="text" id="t-type" placeholder="e.g. Superfast">
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Origin</label>
+              <input type="text" id="t-origin" placeholder="e.g. Delhi (NDLS)">
+            </div>
+            <div class="admin-input-group">
+              <label>Destination</label>
+              <input type="text" id="t-dest" placeholder="e.g. Agra (AGC)">
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Price ($)</label>
+              <input type="number" id="t-price" placeholder="e.g. 15">
+            </div>
+            <div class="admin-input-group">
+              <label>Duration</label>
+              <input type="text" id="t-duration" placeholder="e.g. 1h 40m">
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Departure</label>
+              <input type="text" id="t-dept" placeholder="08:10 AM">
+            </div>
+            <div class="admin-input-group">
+              <label>Arrival</label>
+              <input type="text" id="t-arr" placeholder="09:50 AM">
+            </div>
+          </div>
+          <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="createTrain()">Save Train Route</button>
+        </div>
+      </div>
+
+      <!-- Lists Tables Column -->
+      <div style="display:flex; flex-direction:column; gap:28px">
+        <!-- Buses table -->
+        <div class="admin-table-card">
+          <div class="admin-form-title" style="padding:15px 20px;margin-bottom:0;font-size:18px">Active Bus Coaches</div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Operator</th>
+                  <th>Route</th>
+                  <th>Price</th>
+                  <th>Departure</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-buses-rows">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Trains table -->
+        <div class="admin-table-card">
+          <div class="admin-form-title" style="padding:15px 20px;margin-bottom:0;font-size:18px">Active Trains Schedule</div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Train Name</th>
+                  <th>No</th>
+                  <th>Route</th>
+                  <th>Price</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-trains-rows">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Explore Guides Inventory Tab -->
+  <div class="admin-tab-panel" id="tab-explore">
+    <div class="admin-workspace">
+      <!-- Forms Column -->
+      <div style="display:flex; flex-direction:column; gap:28px">
+        <!-- Explore Famous Place Form -->
+        <div class="admin-form-card">
+          <div class="admin-form-title">Add Historic Place</div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>City Location</label>
+              <input type="text" id="ep-city" placeholder="e.g. Paris">
+            </div>
+            <div class="admin-input-group">
+              <label>Place Name</label>
+              <input type="text" id="ep-name" placeholder="e.g. Eiffel Tower">
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Category Tag</label>
+              <input type="text" id="ep-category" placeholder="e.g. Landmark">
+            </div>
+            <div class="admin-input-group">
+              <label>Rating (1-5)</label>
+              <input type="number" id="ep-rating" min="1" max="5" step="0.1" value="4.8">
+            </div>
+          </div>
+          <div class="admin-input-group">
+            <label>Image URL</label>
+            <input type="text" id="ep-image" placeholder="https://images.unsplash.com/photo-...">
+          </div>
+          <div class="admin-input-group">
+            <label>Description</label>
+            <textarea id="ep-desc" rows="3" placeholder="Briefly write about the history..."></textarea>
+          </div>
+          <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="createExplorePlace()">Save Place Guide</button>
+        </div>
+
+        <!-- Explore Restaurant Form -->
+        <div class="admin-form-card">
+          <div class="admin-form-title">Add Fine Dining Spot</div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>City Location</label>
+              <input type="text" id="er-city" placeholder="e.g. Tokyo">
+            </div>
+            <div class="admin-input-group">
+              <label>Restaurant Name</label>
+              <input type="text" id="er-name" placeholder="e.g. Sukiyabashi Jiro">
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Cuisine Type</label>
+              <input type="text" id="er-cuisine" placeholder="e.g. Sushi">
+            </div>
+            <div class="admin-input-group">
+              <label>Price Range</label>
+              <select id="er-price">
+                <option value="$$$$">$$$$ Fine Dining</option>
+                <option value="$$$">$$$ Premium Bistro</option>
+                <option value="$$">$$ Standard Restaurant</option>
+                <option value="$">$ Budget Eatery</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="admin-input-group">
+              <label>Rating (1-5)</label>
+              <input type="number" id="er-rating" min="1" max="5" step="0.1" value="4.9">
+            </div>
+            <div class="admin-input-group" style="visibility:hidden">
+              <label>hidden</label><input type="text">
+            </div>
+          </div>
+          <div class="admin-input-group">
+            <label>Image URL</label>
+            <input type="text" id="er-image" placeholder="https://images.unsplash.com/photo-...">
+          </div>
+          <div class="admin-input-group">
+            <label>Description</label>
+            <textarea id="er-desc" rows="3" placeholder="Describe the menu specialties..."></textarea>
+          </div>
+          <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="createExploreRestaurant()">Save Restaurant Guide</button>
+        </div>
+      </div>
+
+      <!-- Lists Tables Column -->
+      <div style="display:flex; flex-direction:column; gap:28px">
+        <!-- Famous Places list table -->
+        <div class="admin-table-card">
+          <div class="admin-form-title" style="padding:15px 20px;margin-bottom:0;font-size:18px">Active Scenic Places</div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>City</th>
+                  <th>Place Name</th>
+                  <th>Category</th>
+                  <th>Rating</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-places-rows">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Restaurants list table -->
+        <div class="admin-table-card">
+          <div class="admin-form-title" style="padding:15px 20px;margin-bottom:0;font-size:18px">Active Restaurants</div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>City</th>
+                  <th>Restaurant Name</th>
+                  <th>Cuisine</th>
+                  <th>Price Range</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-restaurants-rows">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="common.js"></script>
+<script>
+// Tab Switching logic
+function switchAdminTab(panelId, btn) {
+  document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// Session authorization check
+function attemptLogin() {
+  const user = document.getElementById('adminUsername').value.trim();
+  const pass = document.getElementById('adminPassword').value.trim();
+  
+  if (user === 'admin' && pass === 'admin123') {
+    sessionStorage.setItem('adminLoggedIn', 'true');
+    document.getElementById('adminLoginOverlay').style.display = 'none';
+    document.getElementById('loginErrorMsg').style.display = 'none';
+    showBannerNotification("Access Authorized", "Welcome to the administrator gateway portal.");
+    initAdminPortal();
+  } else {
+    document.getElementById('loginErrorMsg').style.display = 'block';
+  }
+}
+
+function checkAdminAuth() {
+  if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+    document.getElementById('adminLoginOverlay').style.display = 'none';
+    initAdminPortal();
+  } else {
+    document.getElementById('adminLoginOverlay').style.display = 'flex';
+  }
+}
+
+function logoutAdmin() {
+  sessionStorage.removeItem('adminLoggedIn');
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('adminLoginOverlay').style.display = 'flex';
+  showBannerNotification("Logged Out", "Session terminated successfully.");
+}
+
+// Initialization
+async function initAdminPortal() {
+  await loadAndRenderStats();
+  await loadAndRenderBookings();
+  await loadAndRenderFlightsList();
+  await loadAndRenderHotelsList();
+  await loadAndRenderBusesList();
+  await loadAndRenderTrainsList();
+  await loadAndRenderExploreLists();
+}
+
+// Load and Render Booking Lists (Flights, Buses, Hotels, Trains combined)
+async function loadAndRenderBookings() {
+  const tbody = document.getElementById('admin-bookings-rows');
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--muted)">Loading active bookings queue...</td></tr>';
+  
+  try {
+    const [flightsRes, busesRes, hotelsRes, trainsRes] = await Promise.all([
+      fetch(`${BACKEND_URL}/api/bookings`),
+      fetch(`${BACKEND_URL}/api/bus-bookings`),
+      fetch(`${BACKEND_URL}/api/hotel-bookings`),
+      fetch(`${BACKEND_URL}/api/train-bookings`)
+    ]);
+
+    const flights = await flightsRes.json();
+    const buses = await busesRes.json();
+    const hotels = await hotelsRes.json();
+    const trains = await trainsRes.json();
+
+    tbody.innerHTML = '';
+    let combinedCount = 0;
+    let combinedRevenue = 0;
+
+    // Flight Bookings
+    flights.forEach(b => {
+      combinedCount++;
+      combinedRevenue += b.price;
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>#FL-${b.id}</td>
+        <td style="font-weight:600;color:var(--gold)">✈ Flight</td>
+        <td>${b.flightDetails}</td>
+        <td>${b.firstName} ${b.lastName}</td>
+        <td>${b.email}</td>
+        <td>Seat: ${b.seat || 'N/A'}</td>
+        <td style="font-weight:600;color:var(--rose)">$${b.price}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="cancelBooking('flight', ${b.id}, ${b.price})">Cancel</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    // Hotel Bookings
+    hotels.forEach(b => {
+      combinedCount++;
+      combinedRevenue += b.totalPrice;
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>#HT-${b.id}</td>
+        <td style="font-weight:600;color:var(--teal)">🏨 Hotel</td>
+        <td>${b.roomType} (${b.nights} nights)</td>
+        <td>${b.guestName}</td>
+        <td>${b.email}</td>
+        <td>In: ${b.checkInDate}</td>
+        <td style="font-weight:600;color:var(--rose)">$${b.totalPrice}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="cancelBooking('hotel', ${b.id}, ${b.totalPrice})">Cancel</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    // Bus Bookings
+    buses.forEach(b => {
+      combinedCount++;
+      combinedRevenue += b.totalPrice;
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>#BS-${b.id}</td>
+        <td style="font-weight:600;color:var(--ink)">🚌 Bus</td>
+        <td>Seats: ${b.selectedSeats}</td>
+        <td>${b.passengerName}</td>
+        <td>${b.email}</td>
+        <td>Board: ${b.boardingPoint.split(' (')[0]}</td>
+        <td style="font-weight:600;color:var(--rose)">$${b.totalPrice}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="cancelBooking('bus', ${b.id}, ${b.totalPrice})">Cancel</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    // Train Bookings
+    trains.forEach(b => {
+      combinedCount++;
+      combinedRevenue += b.totalPrice;
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>#TR-${b.id}</td>
+        <td style="font-weight:600;color:var(--gold)">🚆 Train</td>
+        <td>Berths: ${b.selectedBerths} (${b.classSelected})</td>
+        <td>${b.passengerName}</td>
+        <td>${b.email}</td>
+        <td>Board: ${b.boardingPoint.split(' (')[0]}</td>
+        <td style="font-weight:600;color:var(--rose)">$${b.totalPrice}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="cancelBooking('train', ${b.id}, ${b.totalPrice})">Cancel</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    if (combinedCount === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted)">No bookings currently in queue.</td></tr>';
+    }
+
+    // Refresh analytics
+    document.getElementById('stat-bookings').innerText = combinedCount;
+    document.getElementById('stat-revenue').innerText = `$${combinedRevenue.toLocaleString()}`;
+
+  } catch (err) {
+    console.error('Error combining bookings:', err);
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--rose)">Error loading booking records.</td></tr>';
+  }
+}
+
+// Cancel Booking Handler
+async function cancelBooking(type, id, amount) {
+  if (!confirm(`Are you sure you want to cancel booking #${type.toUpperCase()}-${id}? This will issue a refund of $${amount}.`)) return;
+  
+  let endpoint = '';
+  if (type === 'flight') endpoint = `/api/bookings/${id}`;
+  else if (type === 'hotel') endpoint = `/api/hotel-bookings/${id}`;
+  else if (type === 'bus') endpoint = `/api/bus-bookings/${id}`;
+  else if (type === 'train') endpoint = `/api/train-bookings/${id}`;
+
+  try {
+    const res = await fetch(`${BACKEND_URL}${endpoint}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Booking Cancelled", `Successfully deleted booking #${type.toUpperCase()}-${id} and released inventory.`);
+      await initAdminPortal(); 
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Failed to cancel booking.');
+  }
+}
+
+// Load Analytics Stats
+async function loadAndRenderStats() {
+  try {
+    const [flightsRes, hotelsRes] = await Promise.all([
+      fetch(`${BACKEND_URL}/api/flights`),
+      fetch(`${BACKEND_URL}/api/hotels`)
+    ]);
+    const flights = await flightsRes.json();
+    const hotels = await hotelsRes.json();
+    document.getElementById('stat-flights').innerText = flights.length;
+    document.getElementById('stat-hotels').innerText = hotels.length;
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// FLIGHTS INVENTORY ACTIONS
+async function loadAndRenderFlightsList() {
+  const tbody = document.getElementById('admin-flights-rows');
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/flights`);
+    const flights = await res.json();
+    tbody.innerHTML = '';
+    
+    flights.forEach(f => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${f.id}</td>
+        <td style="font-weight:500">${f.airline}</td>
+        <td>${f.flightNo}</td>
+        <td>${f.origin.split(' (')[0]} ➔ ${f.dest.split(' (')[0]}</td>
+        <td style="font-weight:600;color:var(--rose)">$${f.price}</td>
+        <td>${f.date}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="deleteFlight(${f.id})">Delete</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function createFlight() {
+  const airline = document.getElementById('f-airline').value.trim();
+  const code = document.getElementById('f-code').value.trim();
+  const no = document.getElementById('f-no').value.trim();
+  const origin = document.getElementById('f-origin').value.trim();
+  const dest = document.getElementById('f-dest').value.trim();
+  const price = Number(document.getElementById('f-price').value);
+  const stops = Number(document.getElementById('f-stops').value);
+  const duration = document.getElementById('f-duration').value.trim();
+  const fClass = document.getElementById('f-class').value;
+  const date = document.getElementById('f-date').value.trim();
+
+  if (!airline || !code || !no || !origin || !dest || !price || !duration || !date) {
+    alert("Please fill in all flight details.");
+    return;
+  }
+
+  const payload = {
+    airline, airlineCode: code, logoColor: '#b8935a', flightNo: no,
+    origin, dest, price, duration, durMin: 450, stops, class: fClass, date
+  };
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/flights`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showBannerNotification("Flight Created", `Added ${airline} ${no} successfully.`);
+      document.getElementById('f-airline').value = '';
+      document.getElementById('f-code').value = '';
+      document.getElementById('f-no').value = '';
+      document.getElementById('f-origin').value = '';
+      document.getElementById('f-dest').value = '';
+      document.getElementById('f-price').value = '';
+      document.getElementById('f-duration').value = '';
+      document.getElementById('f-date').value = '';
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function deleteFlight(id) {
+  if (!confirm("Delete this flight from database listing?")) return;
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/flights/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Flight Deleted", "Successfully removed flight.");
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// HOTELS INVENTORY ACTIONS
+async function loadAndRenderHotelsList() {
+  const tbody = document.getElementById('admin-hotels-rows');
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/hotels`);
+    const hotels = await res.json();
+    tbody.innerHTML = '';
+    
+    hotels.forEach(h => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${h.id}</td>
+        <td style="font-weight:500">${h.name}</td>
+        <td>${h.location}</td>
+        <td style="font-weight:600;color:var(--rose)">$${h.price}</td>
+        <td>★ ${h.rating}</td>
+        <td>${h.roomsAvailable}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="deleteHotel(${h.id})">Delete</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function createHotel() {
+  const name = document.getElementById('h-name').value.trim();
+  const location = document.getElementById('h-location').value.trim();
+  const price = Number(document.getElementById('h-price').value);
+  const rating = Number(document.getElementById('h-rating').value);
+  const rooms = Number(document.getElementById('h-rooms').value);
+  const amenities = document.getElementById('h-amenities').value.trim();
+  const image = document.getElementById('h-image').value.trim();
+  const desc = document.getElementById('h-desc').value.trim();
+
+  if (!name || !location || !price || !rooms || !desc) {
+    alert("Please fill in basic hotel details.");
+    return;
+  }
+
+  const payload = {
+    name, location, price, rating, userRating: 4.8, 
+    image: image || 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600',
+    amenities, description: desc, roomsAvailable: rooms
+  };
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/hotels`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showBannerNotification("Hotel Created", `Added ${name} successfully.`);
+      document.getElementById('h-name').value = '';
+      document.getElementById('h-location').value = '';
+      document.getElementById('h-price').value = '';
+      document.getElementById('h-rooms').value = '10';
+      document.getElementById('h-amenities').value = '';
+      document.getElementById('h-image').value = '';
+      document.getElementById('h-desc').value = '';
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function deleteHotel(id) {
+  if (!confirm("Delete this hotel from database listing?")) return;
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/hotels/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Hotel Deleted", "Successfully removed hotel.");
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// BUSES INVENTORY ACTIONS
+async function loadAndRenderBusesList() {
+  const tbody = document.getElementById('admin-buses-rows');
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/buses`);
+    const buses = await res.json();
+    tbody.innerHTML = '';
+    
+    buses.forEach(b => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${b.id}</td>
+        <td style="font-weight:500">${b.operator}</td>
+        <td>${b.origin.split(' (')[0]}➔${b.dest.split(' (')[0]}</td>
+        <td style="font-weight:600;color:var(--rose)">$${b.price}</td>
+        <td>${b.departureTime}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="deleteBus(${b.id})">Delete</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function createBus() {
+  const operator = document.getElementById('b-operator').value.trim();
+  const type = document.getElementById('b-type').value.trim();
+  const origin = document.getElementById('b-origin').value.trim();
+  const dest = document.getElementById('b-dest').value.trim();
+  const price = Number(document.getElementById('b-price').value);
+  const duration = document.getElementById('b-duration').value.trim();
+  const departureTime = document.getElementById('b-dept').value.trim();
+  const arrivalTime = document.getElementById('b-arr').value.trim();
+
+  if (!operator || !type || !origin || !dest || !price || !duration || !departureTime || !arrivalTime) {
+    alert("Please fill in all coach details.");
+    return;
+  }
+
+  const payload = { operator, type, origin, dest, price, duration, departureTime, arrivalTime, rating: 4.5, bookedSeats: '' };
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/buses`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showBannerNotification("Bus Route Added", `Created ${operator} successfully.`);
+      document.getElementById('b-operator').value = '';
+      document.getElementById('b-type').value = '';
+      document.getElementById('b-origin').value = '';
+      document.getElementById('b-dest').value = '';
+      document.getElementById('b-price').value = '';
+      document.getElementById('b-duration').value = '';
+      document.getElementById('b-dept').value = '';
+      document.getElementById('b-arr').value = '';
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function deleteBus(id) {
+  if (!confirm("Delete this bus route from listing?")) return;
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/buses/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Bus Route Deleted", "Successfully removed coach route.");
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// TRAINS INVENTORY ACTIONS
+async function loadAndRenderTrainsList() {
+  const tbody = document.getElementById('admin-trains-rows');
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/trains`);
+    const trains = await res.json();
+    tbody.innerHTML = '';
+    
+    trains.forEach(t => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${t.id}</td>
+        <td style="font-weight:500">${t.name}</td>
+        <td>${t.trainNo}</td>
+        <td>${t.origin.split(' (')[0]}➔${t.dest.split(' (')[0]}</td>
+        <td style="font-weight:600;color:var(--rose)">$${t.price}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="deleteTrain(${t.id})">Delete</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function createTrain() {
+  const name = document.getElementById('t-name').value.trim();
+  const no = document.getElementById('t-no').value.trim();
+  const type = document.getElementById('t-type').value.trim();
+  const origin = document.getElementById('t-origin').value.trim();
+  const dest = document.getElementById('t-dest').value.trim();
+  const price = Number(document.getElementById('t-price').value);
+  const duration = document.getElementById('t-duration').value.trim();
+  const departureTime = document.getElementById('t-dept').value.trim();
+  const arrivalTime = document.getElementById('t-arr').value.trim();
+
+  if (!name || !no || !type || !origin || !dest || !price || !duration || !departureTime || !arrivalTime) {
+    alert("Please fill in all train route details.");
+    return;
+  }
+
+  const payload = { name, trainNo: no, type, origin, dest, price, duration, departureTime, arrivalTime, rating: 4.7, bookedBerths: '' };
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/trains`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showBannerNotification("Train Route Added", `Created ${name} successfully.`);
+      document.getElementById('t-name').value = '';
+      document.getElementById('t-no').value = '';
+      document.getElementById('t-type').value = '';
+      document.getElementById('t-origin').value = '';
+      document.getElementById('t-dest').value = '';
+      document.getElementById('t-price').value = '';
+      document.getElementById('t-duration').value = '';
+      document.getElementById('t-dept').value = '';
+      document.getElementById('t-arr').value = '';
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function deleteTrain(id) {
+  if (!confirm("Delete this train from schedule?")) return;
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/trains/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Train Deleted", "Successfully removed train schedule.");
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// EXPLORE PLACES & RESTAURANTS ACTIONS
+async function loadAndRenderExploreLists() {
+  const tbodyPlaces = document.getElementById('admin-places-rows');
+  const tbodyRests = document.getElementById('admin-restaurants-rows');
+  tbodyPlaces.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  tbodyRests.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/explore?city=All`);
+    const data = await res.json();
+    
+    tbodyPlaces.innerHTML = '';
+    data.places.forEach(p => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${p.id}</td>
+        <td>${p.city}</td>
+        <td style="font-weight:500">${p.name}</td>
+        <td>${p.category}</td>
+        <td>★ ${p.rating}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="deleteExplorePlace(${p.id})">Delete</button></td>
+      `;
+      tbodyPlaces.appendChild(row);
+    });
+
+    tbodyRests.innerHTML = '';
+    data.restaurants.forEach(r => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${r.id}</td>
+        <td>${r.city}</td>
+        <td style="font-weight:500">${r.name}</td>
+        <td>${r.cuisine}</td>
+        <td>${r.priceRange}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="deleteExploreRestaurant(${r.id})">Delete</button></td>
+      `;
+      tbodyRests.appendChild(row);
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function createExplorePlace() {
+  const city = document.getElementById('ep-city').value.trim();
+  const name = document.getElementById('ep-name').value.trim();
+  const category = document.getElementById('ep-category').value.trim();
+  const rating = Number(document.getElementById('ep-rating').value) || 4.5;
+  const image = document.getElementById('ep-image').value.trim();
+  const desc = document.getElementById('ep-desc').value.trim();
+
+  if (!city || !name || !category || !desc) {
+    alert("Please fill in basic tourist place details.");
+    return;
+  }
+
+  const payload = {
+    city, name, category, rating, desc,
+    image: image || 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600',
+    description: desc
+  };
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/explore/places`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showBannerNotification("Place Added", `Successfully registered ${name} in ${city}.`);
+      document.getElementById('ep-city').value = '';
+      document.getElementById('ep-name').value = '';
+      document.getElementById('ep-category').value = '';
+      document.getElementById('ep-image').value = '';
+      document.getElementById('ep-desc').value = '';
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function deleteExplorePlace(id) {
+  if (!confirm("Delete this place from city guides?")) return;
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/explore/places/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Place Deleted", "Successfully removed place from guides.");
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function createExploreRestaurant() {
+  const city = document.getElementById('er-city').value.trim();
+  const name = document.getElementById('er-name').value.trim();
+  const cuisine = document.getElementById('er-cuisine').value.trim();
+  const priceRange = document.getElementById('er-price').value;
+  const rating = Number(document.getElementById('er-rating').value) || 4.5;
+  const image = document.getElementById('er-image').value.trim();
+  const desc = document.getElementById('er-desc').value.trim();
+
+  if (!city || !name || !cuisine || !desc) {
+    alert("Please fill in basic restaurant details.");
+    return;
+  }
+
+  const payload = {
+    city, name, cuisine, priceRange, rating,
+    image: image || 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600',
+    description: desc
+  };
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/explore/restaurants`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showBannerNotification("Restaurant Added", `Successfully registered ${name} in ${city}.`);
+      document.getElementById('er-city').value = '';
+      document.getElementById('er-name').value = '';
+      document.getElementById('er-cuisine').value = '';
+      document.getElementById('er-image').value = '';
+      document.getElementById('er-desc').value = '';
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function deleteExploreRestaurant(id) {
+  if (!confirm("Delete this restaurant from dining guides?")) return;
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/explore/restaurants/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Restaurant Deleted", "Successfully removed restaurant from guides.");
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// Check admin auth state on page load
+window.addEventListener('DOMContentLoaded', checkAdminAuth);
+</script>
+</body>
+</html>
