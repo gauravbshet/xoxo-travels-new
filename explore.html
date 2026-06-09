@@ -18,10 +18,15 @@
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <a href="index.html" onclick="closeMobile()">Home</a>
-  <a href="index.html#packages" onclick="closeMobile()">Packages</a>
+  <a href="packages.html" onclick="closeMobile()">Packages</a>
   <a href="flights.html" onclick="closeMobile()">Flight Search</a>
+  <a href="flights.html#price-tracker" onclick="closeMobile()">Price Tracker</a>
   <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="about.html" onclick="closeMobile()">About Us</a>
+  <a href="reviews.html" onclick="closeMobile()">Reviews</a>
+  <a href="contact.html" onclick="closeMobile()">Contact</a>
   <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+  <a href="login.html" onclick="closeMobile()">Sign In</a>
   <a href="admin.html" onclick="closeMobile()" style="color:var(--gold)">Admin Portal</a>
 </div>
 
@@ -30,15 +35,18 @@
   <a href="index.html" class="logo">XO<span>XO</span></a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="packages.html">Packages</a></li>
     <li><a href="flights.html">Flight Search</a></li>
+    <li><a href="flights.html#price-tracker">Price Tracker</a></li>
     <li><a href="partners.html">Partner Hub</a></li>
-    <li><a href="admin.html" style="color:var(--gold)">Admin</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
   <div class="nav-actions">
     <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
-    <button class="btn-outline">Sign In</button>
-    <button class="btn-gold">Get Started</button>
+    <button class="btn-outline hoverable" onclick="location.href='login.html'">Sign In</button>
+    <button class="btn-gold" onclick="location.href='contact.html'">Inquire</button>
   </div>
   <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
     <span></span><span></span><span></span>
@@ -46,10 +54,10 @@
 </nav>
 
 <!-- HERO SPLIT -->
-<div style="padding-top:140px; padding-bottom:40px; background:var(--cream); text-align:center;">
-  <div class="sec-eyebrow" style="justify-content:center;">Travel Guides</div>
-  <h2 class="sec-head" style="margin-bottom:8px;">Explore <em>Places & Dining</em></h2>
-  <p class="sec-sub" style="margin: 0 auto 30px;">Discover the finest attractions, historic landmarks, and top culinary spots in the world's most vibrant cities.</p>
+<div class="subpage-hero">
+  <div class="sec-eyebrow">Travel Guides</div>
+  <h2 class="sec-head">Explore <em>Places & Dining</em></h2>
+  <p class="sec-sub">Discover the finest attractions, historic landmarks, and top culinary spots in the world's most vibrant cities.</p>
 </div>
 
 <!-- SEARCH WIDGET -->

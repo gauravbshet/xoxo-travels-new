@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Philosophy — XOXO Luxury Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .about-hero {
+    padding-top: 160px;
+    padding-bottom: 80px;
+    background: linear-gradient(180deg, var(--ink) 0%, #0c0e17 100%);
+    text-align: center;
+    color: var(--white);
+  }
+  .about-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .about-hero h1 em {
+    font-style: italic;
+  }
+  .about-hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .philosophy-section {
+    padding: 80px 10vw;
+    background: var(--white);
+    display: flex;
+    gap: 60px;
+    align-items: center;
+  }
+  .philosophy-image {
+    flex: 1;
+    position: relative;
+    max-width: 500px;
+  }
+  .philosophy-image img {
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+  }
+  .philosophy-image::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--gold);
+    z-index: -1;
+    border-radius: 4px;
+  }
+  .philosophy-content {
+    flex: 1.2;
+  }
+  .philosophy-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: var(--ink);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .philosophy-content p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .timeline-section {
+    padding: 80px 5vw;
+    background: var(--cream2);
+    text-align: center;
+  }
+  .timeline-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: var(--ink);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .timeline-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+  .timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: rgba(212,175,55,0.3);
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+    width: 100%;
+    position: relative;
+  }
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+  .timeline-badge {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 0 15px rgba(212,175,55,0.3);
+    z-index: 2;
+  }
+  .timeline-card {
+    width: 44%;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 4px;
+    border: 1px solid rgba(212,175,55,0.15);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: left;
+    transition: all 0.3s;
+  }
+  .timeline-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 40px rgba(212,175,55,0.15);
+  }
+  .timeline-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .timeline-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .experts-section {
+    padding: 80px 5vw;
+    background: var(--white);
+    text-align: center;
+  }
+  .experts-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+  .experts-section p.sec-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 48px;
+  }
+  .experts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .expert-card {
+    background: var(--cream2);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+  .expert-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.1);
+  }
+  .expert-img {
+    height: 320px;
+    overflow: hidden;
+    position: relative;
+  }
+  .expert-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .expert-card:hover .expert-img img {
+    transform: scale(1.06);
+  }
+  .expert-info {
+    padding: 24px;
+    text-align: center;
+  }
+  .expert-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .expert-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .expert-bio {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 800px) {
+    .philosophy-section {
+      flex-direction: column;
+      gap: 40px;
+      padding: 60px 5vw;
+    }
+    .timeline-line {
+      left: 20px;
+    }
+    .timeline-item {
+      flex-direction: row !important;
+      margin-bottom: 40px;
+    }
+    .timeline-badge {
+      left: 20px;
+      transform: translate(-50%, -50%);
+    }
+    .timeline-card {
+      width: calc(100% - 60px);
+      margin-left: 60px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="packages.html" onclick="closeMobile()">Packages</a>
+  <a href="flights.html" onclick="closeMobile()">Flight Search</a>
+  <a href="flights.html#price-tracker" onclick="closeMobile()">Price Tracker</a>
+  <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="about.html" onclick="closeMobile()" class="active">About Us</a>
+  <a href="reviews.html" onclick="closeMobile()">Reviews</a>
+  <a href="contact.html" onclick="closeMobile()">Contact</a>
+  <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+  <a href="login.html" onclick="closeMobile()">Sign In</a>
+  <a href="admin.html" onclick="closeMobile()" style="color:var(--gold)">Admin Portal</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="flights.html">Flight Search</a></li>
+    <li><a href="flights.html#price-tracker">Price Tracker</a></li>
+    <li><a href="partners.html">Partner Hub</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
+    <button class="btn-outline hoverable" onclick="location.href='login.html'">Sign In</button>
+    <button class="btn-gold" onclick="location.href='contact.html'">Inquire</button>
+  </div>
+  <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <div class="hero-eyebrow" style="justify-content:center"><div class="eyebrow-line"></div><span class="eyebrow-text">Our Philosophy</span></div>
+  <h1>Luxury <em>Craftsmanship</em></h1>
+  <p>At XOXO, we believe travel is not just about visiting places, but experiencing them through a lens of bespoke refinement, private access, and effortless design.</p>
+</div>
+
+<!-- PHILOSOPHY CONTENT -->
+<section class="philosophy-section">
+  <div class="philosophy-image">
+    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80" alt="Luxury Lounge">
+  </div>
+  <div class="philosophy-content">
+    <h2>The Art of Bespoke Travel</h2>
+    <p>Established with the vision to resurrect the golden age of travel, XOXO curates journeys that are deeply personal and uncompromisingly elegant. We go beyond traditional luxury to deliver exclusive entries, hidden keys, and customized service that anticipates your desires before they arise.</p>
+    <p>Every resort in our directory, every flight route we monitor, and every guide we contract is hand-vetted to guarantee an elite level of sophistication, safety, and architectural wonder.</p>
+    <button class="btn-gold hoverable" onclick="location.href='contact.html'" style="padding: 12px 28px">Begin Your Journey</button>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="hero-eyebrow" style="justify-content:center"><div class="eyebrow-line"></div><span class="eyebrow-text">Our Path</span></div>
+  <h2>The Chronicles of XOXO</h2>
+  <div class="timeline-container">
+    <div class="timeline-line"></div>
+    
+    <div class="timeline-item">
+      <div class="timeline-badge">2019</div>
+      <div class="timeline-card">
+        <h3>Founding Concept</h3>
+        <p>Launched as an invite-only travel desk in London, catering to guests looking for private villa access and charter flight coordination in Southern Europe.</p>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-badge">2021</div>
+      <div class="timeline-card">
+        <h3>Global Concierge Expansion</h3>
+        <p>Opened secondary operations in Tokyo and Paris, developing native partnerships with Michelin establishments and luxury hoteliers to offer VIP amenities.</p>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-badge">2024</div>
+      <div class="timeline-card">
+        <h3>Smart Fare Core</h3>
+        <p>Integrated real-time price monitoring algorithms into our booking engine, enabling guests to track and book luxury travel at optimal price cycles.</p>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-badge">2026</div>
+      <div class="timeline-card">
+        <h3>The Digital Concierge</h3>
+        <p>Unveiled the fully-integrated XOXO Travel Hub, uniting luxury flight trackers, co-traveler matchmaking, and instant live expert desks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTS -->
+<section class="experts-section">
+  <div class="hero-eyebrow" style="justify-content:center"><div class="eyebrow-line"></div><span class="eyebrow-text">Our Artisans</span></div>
+  <h2>Concierge Experts</h2>
+  <p class="sec-desc">Our advisors possess deep local knowledge and maintain direct contact with major hoteliers and operators around the world.</p>
+  
+  <div class="experts-grid">
+    <div class="expert-card">
+      <div class="expert-img">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Antoinette Laurent">
+      </div>
+      <div class="expert-info">
+        <div class="expert-name">Antoinette Laurent</div>
+        <div class="expert-title">European Director</div>
+        <div class="expert-bio">A native Parisian with 12 years coordinating elite itineraries. Specializes in private chateaux bookings and Alpine hideaways.</div>
+        <button class="btn-outline hoverable" onclick="location.href='contact.html?expert=Antoinette'" style="width:100%">Consult Antoinette</button>
+      </div>
+    </div>
+    
+    <div class="expert-card">
+      <div class="expert-img">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Hiroshi Tanaka">
+      </div>
+      <div class="expert-info">
+        <div class="expert-name">Hiroshi Tanaka</div>
+        <div class="expert-title">Asian Curations</div>
+        <div class="expert-bio">Renowned planner with direct ties to Ryokan owners in Kyoto and exclusive culinary guides in Tokyo. Art history specialist.</div>
+        <button class="btn-outline hoverable" onclick="location.href='contact.html?expert=Hiroshi'" style="width:100%">Consult Hiroshi</button>
+      </div>
+    </div>
+    
+    <div class="expert-card">
+      <div class="expert-img">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80" alt="Elena Moretti">
+      </div>
+      <div class="expert-info">
+        <div class="expert-name">Elena Moretti</div>
+        <div class="expert-title">Mediterranean Specialist</div>
+        <div class="expert-bio">Yacht charter expert and curator of coastal excursions in Santorini, Amalfi, and private Aegean islands. Gastronomy editor.</div>
+        <button class="btn-outline hoverable" onclick="location.href='contact.html?expert=Elena'" style="width:100%">Consult Elena</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY BOOKINGS DRAWER -->
+<div class="modal-overlay" id="bookingsDrawer" style="justify-content:flex-end">
+  <div class="modal-content" style="max-width:480px;height:100vh;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px;overflow:hidden">
+    <button class="modal-close hoverable" onclick="closeBookingsDrawer()">&times;</button>
+    <div class="pm-name" style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px">My Bookings</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Manage and cancel your active itineraries</p>
+    <div id="drawer-bookings-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-right:5px">
+      <!-- Bookings list -->
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+</body>
+</html>

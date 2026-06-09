@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guest Book — XOXO Luxury Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .reviews-hero {
+    padding-top: 160px;
+    padding-bottom: 80px;
+    background: linear-gradient(180deg, var(--ink) 0%, #0d111d 100%);
+    text-align: center;
+    color: var(--white);
+  }
+  .reviews-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .reviews-hero h1 em {
+    font-style: italic;
+  }
+  .reviews-hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .reviews-container {
+    padding: 60px 5vw;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .reviews-list-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .review-item-card {
+    background: var(--cream2);
+    border: 1px solid rgba(212,175,55,0.15);
+    padding: 30px;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .review-item-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-color: var(--gold);
+  }
+  .review-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .review-author-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .review-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+  }
+  .author-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .author-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .review-stars {
+    color: var(--gold);
+    font-size: 16px;
+  }
+  .review-text-content {
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.7;
+    font-style: italic;
+    position: relative;
+    padding-left: 20px;
+  }
+  .review-text-content::before {
+    content: '“';
+    position: absolute;
+    left: 0;
+    top: -5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .review-trip-badge {
+    margin-top: 14px;
+    display: inline-block;
+    background: rgba(212,175,55,0.08);
+    color: var(--gold);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .guestbook-section {
+    background: var(--cream2);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 4px;
+    padding: 30px;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+  }
+  .guestbook-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .guestbook-section p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .guest-form-field {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .guest-form-field label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .guest-form-field input, .guest-form-field select, .guest-form-field textarea {
+    padding: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: var(--white);
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .guest-form-field input:focus, .guest-form-field textarea:focus {
+    border-color: var(--gold);
+  }
+  .stars-rating-select {
+    display: flex;
+    gap: 8px;
+  }
+  .star-select-btn {
+    font-size: 22px;
+    color: rgba(0,0,0,0.15);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .star-select-btn.active {
+    color: var(--gold);
+  }
+  .gallery-section {
+    padding: 80px 5vw;
+    background: var(--cream2);
+    text-align: center;
+  }
+  .gallery-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+  .gallery-section p.sec-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 48px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .gallery-card {
+    height: 300px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    color: var(--white);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-card:hover img {
+    transform: scale(1.05);
+  }
+  .gallery-card:hover .gallery-overlay {
+    opacity: 1;
+  }
+  .gallery-overlay h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .gallery-overlay span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gold);
+  }
+  @media (max-width: 900px) {
+    .reviews-container {
+      grid-template-columns: 1fr;
+    }
+    .guestbook-section {
+      position: static;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="packages.html" onclick="closeMobile()">Packages</a>
+  <a href="flights.html" onclick="closeMobile()">Flight Search</a>
+  <a href="flights.html#price-tracker" onclick="closeMobile()">Price Tracker</a>
+  <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="about.html" onclick="closeMobile()">About Us</a>
+  <a href="reviews.html" onclick="closeMobile()" class="active">Reviews</a>
+  <a href="contact.html" onclick="closeMobile()">Contact</a>
+  <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+  <a href="login.html" onclick="closeMobile()">Sign In</a>
+  <a href="admin.html" onclick="closeMobile()" style="color:var(--gold)">Admin Portal</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="flights.html">Flight Search</a></li>
+    <li><a href="flights.html#price-tracker">Price Tracker</a></li>
+    <li><a href="partners.html">Partner Hub</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="reviews.html" class="active">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
+    <button class="btn-outline hoverable" onclick="location.href='login.html'">Sign In</button>
+    <button class="btn-gold" onclick="location.href='contact.html'">Inquire</button>
+  </div>
+  <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="reviews-hero">
+  <div class="hero-eyebrow" style="justify-content:center"><div class="eyebrow-line"></div><span class="eyebrow-text">Guest Testimonials</span></div>
+  <h1>Traveler <em>Stories</em></h1>
+  <p>Read about the handcrafted journeys of our distinguished guests, and share your own luxury travel narrative in our digital guestbook.</p>
+</div>
+
+<!-- CONTAINER -->
+<section class="reviews-container">
+  <!-- LIST -->
+  <div class="reviews-list-section">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;color:var(--ink);margin-bottom:10px">Guest Book Entries</h2>
+    <div id="reviews-hook" style="display:flex;flex-direction:column;gap:24px">
+      <!-- Loaded dynamically -->
+    </div>
+  </div>
+  
+  <!-- FORM -->
+  <div class="guestbook-section">
+    <h3>Sign the Guest Book</h3>
+    <p>We invite you to share details of your recent bespoke trip with the XOXO concierge circle.</p>
+    
+    <form id="review-form" onsubmit="submitReview(event)">
+      <div class="guest-form-field">
+        <label for="rev-author">Your Name</label>
+        <input type="text" id="rev-author" placeholder="Sarah Jenkins" required>
+      </div>
+      <div class="guest-form-field">
+        <label for="rev-from">Home City</label>
+        <input type="text" id="rev-from" placeholder="New York, USA" required>
+      </div>
+      <div class="guest-form-field">
+        <label for="rev-trip">Bespoke Destination / Trip</label>
+        <input type="text" id="rev-trip" placeholder="e.g. Paris Romantic Escape" required>
+      </div>
+      <div class="guest-form-field">
+        <label>Your Rating</label>
+        <div class="stars-rating-select" id="starSelectContainer">
+          <button type="button" class="star-select-btn active" data-val="1">★</button>
+          <button type="button" class="star-select-btn active" data-val="2">★</button>
+          <button type="button" class="star-select-btn active" data-val="3">★</button>
+          <button type="button" class="star-select-btn active" data-val="4">★</button>
+          <button type="button" class="star-select-btn active" data-val="5">★</button>
+        </div>
+        <input type="hidden" id="rev-stars" value="5">
+      </div>
+      <div class="guest-form-field">
+        <label style="display:flex;justify-content:space-between"><span>Your Experience</span><span id="char-limit" style="font-size:10px;text-transform:none;color:var(--muted)">Max 400 chars</span></label>
+        <textarea id="rev-text" rows="4" maxlength="400" placeholder="Describe the service, dining, guides, and accommodations..." required></textarea>
+      </div>
+      <button class="btn-gold hoverable" type="submit" style="width:100%;justify-content:center;margin-top:10px">Submit Entry</button>
+    </form>
+  </div>
+</section>
+
+<!-- TRAVELER GALLERY -->
+<section class="gallery-section">
+  <div class="hero-eyebrow" style="justify-content:center"><div class="eyebrow-line"></div><span class="eyebrow-text">Traveler Snapshots</span></div>
+  <h2>Shared Memories</h2>
+  <p class="sec-desc">Captured by our guests during their bespoke explorations across Europe, Asia, and the tropics.</p>
+  
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Eiffel Tower">
+      <div class="gallery-overlay">
+        <h4>Seine Sunset</h4>
+        <span>Paris, France</span>
+      </div>
+    </div>
+    
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali Beach">
+      <div class="gallery-overlay">
+        <h4>Ubud Infinity Pools</h4>
+        <span>Bali, Indonesia</span>
+      </div>
+    </div>
+    
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo Neon">
+      <div class="gallery-overlay">
+        <h4>Ginza Crossing</h4>
+        <span>Tokyo, Japan</span>
+      </div>
+    </div>
+    
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1518548419070-ad8e4b868d4a?w=600&q=80" alt="Uluwatu Cliffs">
+      <div class="gallery-overlay">
+        <h4>Uluwatu Temple Sunset</h4>
+        <span>Bali, Indonesia</span>
+      </div>
+    </div>
+    
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600&q=80" alt="Colosseum">
+      <div class="gallery-overlay">
+        <h4>Ancient Splendors</h4>
+        <span>Rome, Italy</span>
+      </div>
+    </div>
+    
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="Luxury Pool">
+      <div class="gallery-overlay">
+        <h4>Amalfi Retreat</h4>
+        <span>Positano, Italy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY BOOKINGS DRAWER -->
+<div class="modal-overlay" id="bookingsDrawer" style="justify-content:flex-end">
+  <div class="modal-content" style="max-width:480px;height:100vh;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px;overflow:hidden">
+    <button class="modal-close hoverable" onclick="closeBookingsDrawer()">&times;</button>
+    <div class="pm-name" style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px">My Bookings</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Manage and cancel your active itineraries</p>
+    <div id="drawer-bookings-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-right:5px">
+      <!-- Bookings list -->
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+let starRating = 5;
+
+// Star Selection Logic
+const starBtns = document.querySelectorAll('.star-select-btn');
+starBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = parseInt(btn.getAttribute('data-val'));
+    starRating = val;
+    document.getElementById('rev-stars').value = val;
+    
+    starBtns.forEach(b => {
+      const bVal = parseInt(b.getAttribute('data-val'));
+      b.classList.toggle('active', bVal <= val);
+    });
+  });
+});
+
+async function loadReviews() {
+  const container = document.getElementById('reviews-hook');
+  container.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted)">Loading review book...</div>`;
+  
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/reviews`);
+    const reviews = await res.json();
+    
+    container.innerHTML = '';
+    if (reviews.length === 0) {
+      container.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--border)">No entries in the guestbook yet. Be the first to leave a message!</div>`;
+      return;
+    }
+    
+    reviews.forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'review-item-card reveal hoverable up';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+      
+      const starsStr = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+      
+      card.innerHTML = `
+        <div class="review-card-header">
+          <div class="review-author-info">
+            <img class="review-avatar" src="${r.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'}" alt="${r.author}">
+            <div>
+              <div class="author-name">${r.author}</div>
+              <div class="author-meta">from ${r.fromLoc || 'Unknown'}</div>
+            </div>
+          </div>
+          <div class="review-stars">${starsStr}</div>
+        </div>
+        <p class="review-text-content">${r.text}</p>
+        ${r.tripName ? `<div class="review-trip-badge">${r.tripName}</div>` : ''}
+      `;
+      container.appendChild(card);
+    });
+  } catch (err) {
+    console.error('Error loading reviews:', err);
+    container.innerHTML = `<div style="text-align:center;padding:20px;color:var(--rose)">Failed to connect to reviews server.</div>`;
+  }
+}
+
+async function submitReview(event) {
+  event.preventDefault();
+  
+  const author = document.getElementById('rev-author').value.trim();
+  const fromLoc = document.getElementById('rev-from').value.trim();
+  const tripName = document.getElementById('rev-trip').value.trim();
+  const text = document.getElementById('rev-text').value.trim();
+  const stars = parseInt(document.getElementById('rev-stars').value);
+  
+  // Random Unsplash avatars for variety
+  const randomIds = [
+    'photo-1494790108377-be9c29b29330?w=150',
+    'photo-1500648767791-00dcc994a43e?w=150',
+    'photo-1534528741775-53994a69daeb?w=150',
+    'photo-1506794778202-cad84cf45f1d?w=150',
+    'photo-1517841905240-472988babdf9?w=150',
+    'photo-1524504388940-b1c1722653e1?w=150'
+  ];
+  const avatar = 'https://images.unsplash.com/' + randomIds[Math.floor(Math.random() * randomIds.length)];
+  
+  const payload = { author, fromLoc, tripName, text, stars, avatar };
+  
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/reviews`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    
+    if (res.ok) {
+      showBannerNotification("Guest Book Signed", "Thank you! Your entry has been recorded.");
+      document.getElementById('review-form').reset();
+      
+      // Reset stars to 5
+      starRating = 5;
+      document.getElementById('rev-stars').value = 5;
+      starBtns.forEach(b => b.classList.add('active'));
+      
+      loadReviews();
+    } else {
+      alert("Error submitting review. Please try again.");
+    }
+  } catch (err) {
+    console.error('Error submitting review:', err);
+    alert("Could not connect to server to submit entry.");
+  }
+}
+
+window.addEventListener('DOMContentLoaded', loadReviews);
+</script>
+</body>
+</html>

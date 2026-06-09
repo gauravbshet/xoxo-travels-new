@@ -217,6 +217,57 @@ function initializeTables() {
       description TEXT
     )`);
 
+    // 14. Packages Table (NEW)
+    await dbRun(`CREATE TABLE IF NOT EXISTS packages (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT,
+      destination TEXT,
+      price INTEGER,
+      duration TEXT,
+      image TEXT,
+      rating REAL,
+      badge TEXT,
+      description TEXT
+    )`);
+
+    // 15. Reviews Table (NEW)
+    await dbRun(`CREATE TABLE IF NOT EXISTS reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      author TEXT,
+      avatar TEXT,
+      stars INTEGER,
+      text TEXT,
+      fromLoc TEXT,
+      tripName TEXT
+    )`);
+
+    // 16. Inquiries Table (NEW)
+    await dbRun(`CREATE TABLE IF NOT EXISTS inquiries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT,
+      email TEXT,
+      destination TEXT,
+      budget INTEGER,
+      date TEXT,
+      requests TEXT
+    )`);
+
+    // 17. Users Table (NEW)
+    await dbRun(`CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      username TEXT UNIQUE,
+      password TEXT,
+      email TEXT,
+      avatar TEXT,
+      role TEXT DEFAULT 'user'
+    )`);
+
+    try {
+      await dbRun(`ALTER TABLE users ADD COLUMN role TEXT DEFAULT 'user'`);
+    } catch (err) {
+      // Column might already exist
+    }
+
     console.log('Tables initialized. Seeding initial data if empty...');
     await seedData();
   });
@@ -516,6 +567,63 @@ async function seedData() {
       stmt.run(r);
     }
     stmt.finalize();
+  }
+
+  // Seed Packages (NEW)
+  const packageCount = await dbGet('SELECT COUNT(*) AS count FROM packages');
+  if (packageCount.count === 0) {
+    console.log('Seeding packages...');
+    const packages = [
+      ['Bali Escape', 'Bali, Indonesia', 1499, '7 Days', 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600', 4.9, 'Best Seller', 'Indulge in a private pool villa, floating breakfast, and guided temple tours in Ubud.'],
+      ['Parisian Romance', 'Paris, France', 2499, '5 Days', 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600', 4.8, 'Luxury Choice', 'Enjoy a private Louvre tour, Seine dinner cruise, and five-star lodging near the Eiffel Tower.'],
+      ['Tokyo Neon & Nature', 'Tokyo, Japan', 2999, '6 Days', 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=600', 4.9, 'Exclusive', 'Savor Michelin-starred sushi, VIP access to teamLab Borderless, and a bullet train ride to Mt. Fuji.']
+    ];
+    const stmt = db.prepare('INSERT INTO packages (name, destination, price, duration, image, rating, badge, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+    for (const p of packages) {
+      stmt.run(p);
+    }
+    stmt.finalize();
+  }
+
+  // Seed Reviews (NEW)
+  const reviewCount = await dbGet('SELECT COUNT(*) AS count FROM reviews');
+  if (reviewCount.count === 0) {
+    console.log('Seeding reviews...');
+    const reviews = [
+      ['Sarah Jenkins', 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150', 5, 'Our honeymoon in Paris was absolutely flawless. The private tours and hotel selection were outstanding!', 'New York, USA', 'Parisian Romance'],
+      ['Marcus Chen', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150', 5, 'The attention to detail on the Bali escape was mind-blowing. Truly a luxury experience from start to finish.', 'London, UK', 'Bali Escape']
+    ];
+    const stmt = db.prepare('INSERT INTO reviews (author, avatar, stars, text, fromLoc, tripName) VALUES (?, ?, ?, ?, ?, ?)');
+    for (const r of reviews) {
+      stmt.run(r);
+    }
+    stmt.finalize();
+  }
+
+  // Seed Default User (NEW)
+  const userCount = await dbGet('SELECT COUNT(*) AS count FROM users');
+  if (userCount.count === 0) {
+    console.log('Seeding default user...');
+    await dbRun('INSERT INTO users (username, password, email, avatar, role) VALUES (?, ?, ?, ?, ?)', [
+      'traveler',
+      'traveler123',
+      'traveler@luxury.com',
+      'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
+      'user'
+    ]);
+  }
+
+  // Seed Default Admin (NEW)
+  const adminCount = await dbGet("SELECT COUNT(*) AS count FROM users WHERE role = 'admin'");
+  if (adminCount.count === 0) {
+    console.log('Seeding default administrator...');
+    await dbRun('INSERT INTO users (username, password, email, avatar, role) VALUES (?, ?, ?, ?, ?)', [
+      'admin',
+      'admin123',
+      'admin@luxury.com',
+      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150',
+      'admin'
+    ]);
   }
 }
 
@@ -856,6 +964,54 @@ async function deleteExploreRestaurant(id) {
   return await dbRun('DELETE FROM restaurants WHERE id = ?', [id]);
 }
 
+/* PACKAGES DATABASE CONTROLLERS (NEW) */
+async function getDbPackages() {
+  return await dbAll('SELECT * FROM packages ORDER BY id DESC');
+}
+
+async function insertPackage(p) {
+  const sql = `INSERT INTO packages (name, destination, price, duration, image, rating, badge, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [p.name, p.destination, p.price, p.duration, p.image || '', p.rating || 5.0, p.badge || '', p.description || '']);
+}
+
+async function deletePackage(id) {
+  return await dbRun('DELETE FROM packages WHERE id = ?', [id]);
+}
+
+/* REVIEWS DATABASE CONTROLLERS (NEW) */
+async function getDbReviews() {
+  return await dbAll('SELECT * FROM reviews ORDER BY id DESC');
+}
+
+async function insertReview(r) {
+  const sql = `INSERT INTO reviews (author, avatar, stars, text, fromLoc, tripName) VALUES (?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [r.author, r.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150', r.stars || 5, r.text, r.fromLoc || '', r.tripName || '']);
+}
+
+/* INQUIRIES DATABASE CONTROLLERS (NEW) */
+async function getInquiries() {
+  return await dbAll('SELECT * FROM inquiries ORDER BY id DESC');
+}
+
+async function insertInquiry(inq) {
+  const sql = `INSERT INTO inquiries (name, email, destination, budget, date, requests) VALUES (?, ?, ?, ?, ?, ?)`;
+  return await dbRun(sql, [inq.name, inq.email, inq.destination, inq.budget || 0, inq.date || '', inq.requests || '']);
+}
+
+async function deleteInquiry(id) {
+  return await dbRun('DELETE FROM inquiries WHERE id = ?', [id]);
+}
+
+/* USERS DATABASE CONTROLLERS (NEW) */
+async function insertUser(u) {
+  const sql = `INSERT INTO users (username, password, email, avatar) VALUES (?, ?, ?, ?)`;
+  return await dbRun(sql, [u.username, u.password, u.email, u.avatar]);
+}
+
+async function getUserByUsername(username) {
+  return await dbGet('SELECT * FROM users WHERE username = ?', [username]);
+}
+
 module.exports = {
   getFlights,
   insertBooking,
@@ -902,6 +1058,20 @@ module.exports = {
   insertExplorePlace,
   deleteExplorePlace,
   insertExploreRestaurant,
-  deleteExploreRestaurant
+  deleteExploreRestaurant,
+  
+  // New luxury modules controllers
+  getDbPackages,
+  insertPackage,
+  deletePackage,
+  getDbReviews,
+  insertReview,
+  getInquiries,
+  insertInquiry,
+  deleteInquiry,
+  
+  // User Authentication
+  insertUser,
+  getUserByUsername
 };
 

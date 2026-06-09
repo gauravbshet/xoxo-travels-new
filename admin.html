@@ -40,11 +40,11 @@
   <a href="index.html" class="logo">XO<span>XO</span></a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
+    <li><a href="packages.html">Packages</a></li>
     <li><a href="flights.html">Flights</a></li>
-    <li><a href="buses.html">Buses</a></li>
-    <li><a href="trains.html">Trains</a></li>
-    <li><a href="hotels.html">Hotels</a></li>
-    <li><a href="explore.html">Explore</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
   <div class="nav-actions">
     <button class="admin-logout-btn hoverable" onclick="logoutAdmin()">Sign Out</button>
@@ -92,6 +92,9 @@
     <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-hotels', this)">Hotels</button>
     <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-buses-trains', this)">Buses & Trains</button>
     <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-explore', this)">Explore Guides</button>
+    <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-packages', this)">Packages</button>
+    <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-inquiries', this)">Inquiries</button>
+    <button class="admin-tab-btn hoverable" onclick="switchAdminTab('tab-reviews', this)">Guest Reviews</button>
   </div>
 
   <!-- TAB PANELS -->
@@ -570,10 +573,149 @@
     </div>
   </div>
 
+  <!-- 6. Packages Inventory Tab -->
+  <div class="admin-tab-panel" id="tab-packages">
+    <div class="admin-workspace">
+      <!-- Add Package Form -->
+      <div class="admin-form-card">
+        <div class="admin-form-title">Add Curated Package</div>
+        <div class="admin-input-group">
+          <label>Package Name</label>
+          <input type="text" id="p-name" placeholder="e.g. Tropical Ubud Escape">
+        </div>
+        <div class="admin-input-group">
+          <label>Destination Location</label>
+          <input type="text" id="p-destination" placeholder="e.g. Bali, Indonesia">
+        </div>
+        <div class="admin-row">
+          <div class="admin-input-group">
+            <label>Price ($)</label>
+            <input type="number" id="p-price" placeholder="e.g. 1499">
+          </div>
+          <div class="admin-input-group">
+            <label>Duration</label>
+            <input type="text" id="p-duration" placeholder="e.g. 7 Days">
+          </div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-input-group">
+            <label>Rating (1-5)</label>
+            <input type="number" id="p-rating" min="1" max="5" step="0.1" value="4.9">
+          </div>
+          <div class="admin-input-group">
+            <label>Badge Tag</label>
+            <input type="text" id="p-badge" placeholder="e.g. Best Seller">
+          </div>
+        </div>
+        <div class="admin-input-group">
+          <label>Image URL</label>
+          <input type="text" id="p-image" placeholder="https://images.unsplash.com/photo-...">
+        </div>
+        <div class="admin-input-group">
+          <label>Description</label>
+          <textarea id="p-desc" rows="3" placeholder="Describe package highlights and perks..."></textarea>
+        </div>
+        <button class="cta-primary hoverable" style="width:100%;justify-content:center;margin-top:10px" onclick="createPackage()">Save Package</button>
+      </div>
+
+      <!-- Packages list table -->
+      <div class="admin-table-card">
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Package Name</th>
+                <th>Destination</th>
+                <th>Price</th>
+                <th>Duration</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-packages-rows">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Inquiries Tab -->
+  <div class="admin-tab-panel" id="tab-inquiries">
+    <div class="admin-table-card">
+      <div class="admin-form-title" style="padding:20px 24px;margin-bottom:0">Bespoke Trip Inquiries Queue</div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Destination</th>
+              <th>Date</th>
+              <th>Budget</th>
+              <th>Special Requests</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-inquiries-rows">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Guest Reviews Tab -->
+  <div class="admin-tab-panel" id="tab-reviews">
+    <div class="admin-table-card">
+      <div class="admin-form-title" style="padding:20px 24px;margin-bottom:0">Guest Book Reviews Log</div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Author</th>
+              <th>Home City</th>
+              <th>Trip / Package</th>
+              <th>Stars</th>
+              <th>Review Text</th>
+            </tr>
+          </thead>
+          <tbody id="admin-reviews-rows">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script src="common.js"></script>
 <script>
+// Custom authenticated fetch helper for Admin operations
+async function adminFetch(url, options = {}) {
+  const token = sessionStorage.getItem('adminToken');
+  if (!options.headers) {
+    options.headers = {};
+  }
+  if (token) {
+    options.headers['Authorization'] = token;
+  }
+  
+  const res = await fetch(url, options);
+  if (res.status === 401) {
+    sessionStorage.removeItem('adminToken');
+    document.getElementById('adminLoginOverlay').style.display = 'flex';
+    document.getElementById('loginErrorMsg').innerText = "Session expired or unauthorized. Please sign in.";
+    document.getElementById('loginErrorMsg').style.display = 'block';
+    throw new Error('Unauthorized');
+  }
+  return res;
+}
+
 // Tab Switching logic
 function switchAdminTab(panelId, btn) {
   document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
@@ -583,23 +725,38 @@ function switchAdminTab(panelId, btn) {
 }
 
 // Session authorization check
-function attemptLogin() {
-  const user = document.getElementById('adminUsername').value.trim();
-  const pass = document.getElementById('adminPassword').value.trim();
+async function attemptLogin() {
+  const username = document.getElementById('adminUsername').value.trim();
+  const password = document.getElementById('adminPassword').value.trim();
   
-  if (user === 'admin' && pass === 'admin123') {
-    sessionStorage.setItem('adminLoggedIn', 'true');
-    document.getElementById('adminLoginOverlay').style.display = 'none';
-    document.getElementById('loginErrorMsg').style.display = 'none';
-    showBannerNotification("Access Authorized", "Welcome to the administrator gateway portal.");
-    initAdminPortal();
-  } else {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    
+    if (res.ok) {
+      const data = await res.json();
+      sessionStorage.setItem('adminToken', data.token);
+      document.getElementById('adminLoginOverlay').style.display = 'none';
+      document.getElementById('loginErrorMsg').style.display = 'none';
+      showBannerNotification("Access Authorized", "Welcome to the administrator gateway portal.");
+      initAdminPortal();
+    } else {
+      const err = await res.json();
+      document.getElementById('loginErrorMsg').innerText = err.error || "Incorrect username or password.";
+      document.getElementById('loginErrorMsg').style.display = 'block';
+    }
+  } catch (err) {
+    console.error(err);
+    document.getElementById('loginErrorMsg').innerText = "Could not connect to authentication server.";
     document.getElementById('loginErrorMsg').style.display = 'block';
   }
 }
 
 function checkAdminAuth() {
-  if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+  if (sessionStorage.getItem('adminToken')) {
     document.getElementById('adminLoginOverlay').style.display = 'none';
     initAdminPortal();
   } else {
@@ -608,7 +765,7 @@ function checkAdminAuth() {
 }
 
 function logoutAdmin() {
-  sessionStorage.removeItem('adminLoggedIn');
+  sessionStorage.removeItem('adminToken');
   document.getElementById('adminPassword').value = '';
   document.getElementById('adminLoginOverlay').style.display = 'flex';
   showBannerNotification("Logged Out", "Session terminated successfully.");
@@ -623,6 +780,9 @@ async function initAdminPortal() {
   await loadAndRenderBusesList();
   await loadAndRenderTrainsList();
   await loadAndRenderExploreLists();
+  await loadAndRenderPackagesList();
+  await loadAndRenderInquiriesList();
+  await loadAndRenderReviewsList();
 }
 
 // Load and Render Booking Lists (Flights, Buses, Hotels, Trains combined)
@@ -632,10 +792,10 @@ async function loadAndRenderBookings() {
   
   try {
     const [flightsRes, busesRes, hotelsRes, trainsRes] = await Promise.all([
-      fetch(`${BACKEND_URL}/api/bookings`),
-      fetch(`${BACKEND_URL}/api/bus-bookings`),
-      fetch(`${BACKEND_URL}/api/hotel-bookings`),
-      fetch(`${BACKEND_URL}/api/train-bookings`)
+      adminFetch(`${BACKEND_URL}/api/bookings`),
+      adminFetch(`${BACKEND_URL}/api/bus-bookings`),
+      adminFetch(`${BACKEND_URL}/api/hotel-bookings`),
+      adminFetch(`${BACKEND_URL}/api/train-bookings`)
     ]);
 
     const flights = await flightsRes.json();
@@ -744,7 +904,7 @@ async function cancelBooking(type, id, amount) {
   else if (type === 'train') endpoint = `/api/train-bookings/${id}`;
 
   try {
-    const res = await fetch(`${BACKEND_URL}${endpoint}`, { method: 'DELETE' });
+    const res = await adminFetch(`${BACKEND_URL}${endpoint}`, { method: 'DELETE' });
     if (res.ok) {
       showBannerNotification("Booking Cancelled", `Successfully deleted booking #${type.toUpperCase()}-${id} and released inventory.`);
       await initAdminPortal(); 
@@ -759,8 +919,8 @@ async function cancelBooking(type, id, amount) {
 async function loadAndRenderStats() {
   try {
     const [flightsRes, hotelsRes] = await Promise.all([
-      fetch(`${BACKEND_URL}/api/flights`),
-      fetch(`${BACKEND_URL}/api/hotels`)
+      adminFetch(`${BACKEND_URL}/api/flights`),
+      adminFetch(`${BACKEND_URL}/api/hotels`)
     ]);
     const flights = await flightsRes.json();
     const hotels = await hotelsRes.json();
@@ -776,7 +936,7 @@ async function loadAndRenderFlightsList() {
   const tbody = document.getElementById('admin-flights-rows');
   tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
   try {
-    const res = await fetch(`${BACKEND_URL}/api/flights`);
+    const res = await adminFetch(`${BACKEND_URL}/api/flights`);
     const flights = await res.json();
     tbody.innerHTML = '';
     
@@ -821,7 +981,7 @@ async function createFlight() {
   };
 
   try {
-    const res = await fetch(`${BACKEND_URL}/api/flights`, {
+    const res = await adminFetch(`${BACKEND_URL}/api/flights`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -846,7 +1006,7 @@ async function createFlight() {
 async function deleteFlight(id) {
   if (!confirm("Delete this flight from database listing?")) return;
   try {
-    const res = await fetch(`${BACKEND_URL}/api/flights/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`${BACKEND_URL}/api/flights/${id}`, { method: 'DELETE' });
     if (res.ok) {
       showBannerNotification("Flight Deleted", "Successfully removed flight.");
       await initAdminPortal();
@@ -861,7 +1021,7 @@ async function loadAndRenderHotelsList() {
   const tbody = document.getElementById('admin-hotels-rows');
   tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
   try {
-    const res = await fetch(`${BACKEND_URL}/api/hotels`);
+    const res = await adminFetch(`${BACKEND_URL}/api/hotels`);
     const hotels = await res.json();
     tbody.innerHTML = '';
     
@@ -905,7 +1065,7 @@ async function createHotel() {
   };
 
   try {
-    const res = await fetch(`${BACKEND_URL}/api/hotels`, {
+    const res = await adminFetch(`${BACKEND_URL}/api/hotels`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -929,7 +1089,7 @@ async function createHotel() {
 async function deleteHotel(id) {
   if (!confirm("Delete this hotel from database listing?")) return;
   try {
-    const res = await fetch(`${BACKEND_URL}/api/hotels/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`${BACKEND_URL}/api/hotels/${id}`, { method: 'DELETE' });
     if (res.ok) {
       showBannerNotification("Hotel Deleted", "Successfully removed hotel.");
       await initAdminPortal();
@@ -944,7 +1104,7 @@ async function loadAndRenderBusesList() {
   const tbody = document.getElementById('admin-buses-rows');
   tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
   try {
-    const res = await fetch(`${BACKEND_URL}/api/buses`);
+    const res = await adminFetch(`${BACKEND_URL}/api/buses`);
     const buses = await res.json();
     tbody.innerHTML = '';
     
@@ -983,7 +1143,7 @@ async function createBus() {
   const payload = { operator, type, origin, dest, price, duration, departureTime, arrivalTime, rating: 4.5, bookedSeats: '' };
 
   try {
-    const res = await fetch(`${BACKEND_URL}/api/buses`, {
+    const res = await adminFetch(`${BACKEND_URL}/api/buses`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -1008,7 +1168,7 @@ async function createBus() {
 async function deleteBus(id) {
   if (!confirm("Delete this bus route from listing?")) return;
   try {
-    const res = await fetch(`${BACKEND_URL}/api/buses/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`${BACKEND_URL}/api/buses/${id}`, { method: 'DELETE' });
     if (res.ok) {
       showBannerNotification("Bus Route Deleted", "Successfully removed coach route.");
       await initAdminPortal();
@@ -1023,7 +1183,7 @@ async function loadAndRenderTrainsList() {
   const tbody = document.getElementById('admin-trains-rows');
   tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
   try {
-    const res = await fetch(`${BACKEND_URL}/api/trains`);
+    const res = await adminFetch(`${BACKEND_URL}/api/trains`);
     const trains = await res.json();
     tbody.innerHTML = '';
     
@@ -1063,7 +1223,7 @@ async function createTrain() {
   const payload = { name, trainNo: no, type, origin, dest, price, duration, departureTime, arrivalTime, rating: 4.7, bookedBerths: '' };
 
   try {
-    const res = await fetch(`${BACKEND_URL}/api/trains`, {
+    const res = await adminFetch(`${BACKEND_URL}/api/trains`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -1089,7 +1249,7 @@ async function createTrain() {
 async function deleteTrain(id) {
   if (!confirm("Delete this train from schedule?")) return;
   try {
-    const res = await fetch(`${BACKEND_URL}/api/trains/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`${BACKEND_URL}/api/trains/${id}`, { method: 'DELETE' });
     if (res.ok) {
       showBannerNotification("Train Deleted", "Successfully removed train schedule.");
       await initAdminPortal();
@@ -1107,7 +1267,7 @@ async function loadAndRenderExploreLists() {
   tbodyRests.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
   
   try {
-    const res = await fetch(`${BACKEND_URL}/api/explore?city=All`);
+    const res = await adminFetch(`${BACKEND_URL}/api/explore?city=All`);
     const data = await res.json();
     
     tbodyPlaces.innerHTML = '';
@@ -1162,7 +1322,7 @@ async function createExplorePlace() {
   };
 
   try {
-    const res = await fetch(`${BACKEND_URL}/api/explore/places`, {
+    const res = await adminFetch(`${BACKEND_URL}/api/explore/places`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -1184,7 +1344,7 @@ async function createExplorePlace() {
 async function deleteExplorePlace(id) {
   if (!confirm("Delete this place from city guides?")) return;
   try {
-    const res = await fetch(`${BACKEND_URL}/api/explore/places/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`${BACKEND_URL}/api/explore/places/${id}`, { method: 'DELETE' });
     if (res.ok) {
       showBannerNotification("Place Deleted", "Successfully removed place from guides.");
       await initAdminPortal();
@@ -1215,7 +1375,7 @@ async function createExploreRestaurant() {
   };
 
   try {
-    const res = await fetch(`${BACKEND_URL}/api/explore/restaurants`, {
+    const res = await adminFetch(`${BACKEND_URL}/api/explore/restaurants`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -1237,11 +1397,173 @@ async function createExploreRestaurant() {
 async function deleteExploreRestaurant(id) {
   if (!confirm("Delete this restaurant from dining guides?")) return;
   try {
-    const res = await fetch(`${BACKEND_URL}/api/explore/restaurants/${id}`, { method: 'DELETE' });
+    const res = await adminFetch(`${BACKEND_URL}/api/explore/restaurants/${id}`, { method: 'DELETE' });
     if (res.ok) {
       showBannerNotification("Restaurant Deleted", "Successfully removed restaurant from guides.");
       await initAdminPortal();
     }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// PACKAGES ACTIONS
+async function loadAndRenderPackagesList() {
+  const tbody = document.getElementById('admin-packages-rows');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  try {
+    const res = await adminFetch(`${BACKEND_URL}/api/packages`);
+    const packages = await res.json();
+    tbody.innerHTML = '';
+    
+    packages.forEach(p => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${p.id}</td>
+        <td style="font-weight:500">${p.name}</td>
+        <td>${p.destination}</td>
+        <td style="font-weight:600;color:var(--rose)">$${p.price}</td>
+        <td>${p.duration}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="deletePackage(${p.id})">Delete</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function createPackage() {
+  const name = document.getElementById('p-name').value.trim();
+  const destination = document.getElementById('p-destination').value.trim();
+  const price = Number(document.getElementById('p-price').value);
+  const duration = document.getElementById('p-duration').value.trim();
+  const rating = Number(document.getElementById('p-rating').value) || 5.0;
+  const badge = document.getElementById('p-badge').value.trim();
+  const image = document.getElementById('p-image').value.trim();
+  const desc = document.getElementById('p-desc').value.trim();
+
+  if (!name || !destination || !price || !duration || !desc) {
+    alert("Please fill in basic package details.");
+    return;
+  }
+
+  const payload = {
+    name, destination, price, duration, rating, badge,
+    image: image || 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700&q=80',
+    description: desc
+  };
+
+  try {
+    const res = await adminFetch(`${BACKEND_URL}/api/packages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showBannerNotification("Package Created", `Successfully added package: ${name}`);
+      document.getElementById('p-name').value = '';
+      document.getElementById('p-destination').value = '';
+      document.getElementById('p-price').value = '';
+      document.getElementById('p-duration').value = '';
+      document.getElementById('p-badge').value = '';
+      document.getElementById('p-image').value = '';
+      document.getElementById('p-desc').value = '';
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function deletePackage(id) {
+  if (!confirm("Delete this curated package?")) return;
+  try {
+    const res = await adminFetch(`${BACKEND_URL}/api/packages/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Package Deleted", "Successfully removed package from database.");
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// INQUIRIES ACTIONS
+async function loadAndRenderInquiriesList() {
+  const tbody = document.getElementById('admin-inquiries-rows');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  try {
+    const res = await adminFetch(`${BACKEND_URL}/api/inquiries`);
+    const inquiries = await res.json();
+    tbody.innerHTML = '';
+    
+    if (inquiries.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--muted)">No customer inquiries at this time.</td></tr>';
+      return;
+    }
+    
+    inquiries.forEach(inq => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>#INQ-${inq.id}</td>
+        <td style="font-weight:600">${inq.name}</td>
+        <td>${inq.email}</td>
+        <td>${inq.destination}</td>
+        <td>${inq.date}</td>
+        <td style="font-weight:600;color:var(--rose)">$${inq.budget.toLocaleString()}</td>
+        <td style="max-width:250px;white-space:normal;font-size:12px">${inq.requests}</td>
+        <td><button class="admin-action-btn delete-btn" onclick="dismissInquiry(${inq.id})">Dismiss</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function dismissInquiry(id) {
+  if (!confirm("Dismiss this customer inquiry?")) return;
+  try {
+    const res = await adminFetch(`${BACKEND_URL}/api/inquiries/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showBannerNotification("Inquiry Dismissed", "Inquiry successfully removed from dashboard queue.");
+      await initAdminPortal();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// REVIEWS LOG ACTIONS
+async function loadAndRenderReviewsList() {
+  const tbody = document.getElementById('admin-reviews-rows');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:12px;color:var(--muted)">Loading...</td></tr>';
+  try {
+    const res = await adminFetch(`${BACKEND_URL}/api/reviews`);
+    const reviews = await res.json();
+    tbody.innerHTML = '';
+    
+    if (reviews.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--muted)">No entries in the review book.</td></tr>';
+      return;
+    }
+    
+    reviews.forEach(r => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>#REV-${r.id}</td>
+        <td style="font-weight:600">${r.author}</td>
+        <td>${r.fromLoc}</td>
+        <td>${r.tripName}</td>
+        <td style="color:var(--gold)">${'★'.repeat(r.stars)}</td>
+        <td style="max-width:300px;white-space:normal;font-size:12px;font-style:italic">"${r.text}"</td>
+      `;
+      tbody.appendChild(row);
+    });
   } catch (err) {
     console.error(err);
   }

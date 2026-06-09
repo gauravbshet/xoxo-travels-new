@@ -17,13 +17,16 @@
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#" onclick="closeMobile()">Home</a>
-  <a href="#packages" onclick="closeMobile()">Packages</a>
+  <a href="#" onclick="closeMobile()" class="active">Home</a>
+  <a href="packages.html" onclick="closeMobile()">Packages</a>
   <a href="flights.html" onclick="closeMobile()">Flight Search</a>
   <a href="flights.html#price-tracker" onclick="closeMobile()">Price Tracker</a>
   <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="about.html" onclick="closeMobile()">About Us</a>
+  <a href="reviews.html" onclick="closeMobile()">Reviews</a>
+  <a href="contact.html" onclick="closeMobile()">Contact</a>
   <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
-  <a href="#why" onclick="closeMobile()">About</a>
+  <a href="login.html" onclick="closeMobile()">Sign In</a>
   <a href="admin.html" onclick="closeMobile()" style="color:var(--gold)">Admin Portal</a>
 </div>
 
@@ -32,17 +35,18 @@
   <a href="#" class="logo">XO<span>XO</span></a>
   <ul class="nav-links">
     <li><a href="#" class="active">Home</a></li>
-    <li><a href="#packages">Packages</a></li>
+    <li><a href="packages.html">Packages</a></li>
     <li><a href="flights.html">Flight Search</a></li>
     <li><a href="flights.html#price-tracker">Price Tracker</a></li>
     <li><a href="partners.html">Partner Hub</a></li>
-    <li><a href="#why">About</a></li>
-    <li><a href="admin.html" style="color:var(--gold)">Admin</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
   <div class="nav-actions">
     <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
-    <button class="btn-outline">Sign In</button>
-    <button class="btn-gold">Get Started</button>
+    <button class="btn-outline hoverable" onclick="location.href='login.html'">Sign In</button>
+    <button class="btn-gold" onclick="location.href='contact.html'">Inquire</button>
   </div>
   <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
     <span></span><span></span><span></span>
@@ -52,32 +56,32 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-left">
-    <div class="hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Luxury Travel Redefined</span></div>
-    <h1>Explore<br>the <em>World</em><br>with us</h1>
-    <p class="hero-desc">Handcrafted journeys to the world's most extraordinary places. Every detail considered, every moment curated — just for you.</p>
+    <div class="hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">The Art of Travel</span></div>
+    <h1>Journeys of<br>Absolute <em>Distinction</em></h1>
+    <p class="hero-desc">Uncompromising luxury curated by our global concierge circle. Explore handcrafted itineraries to the world's most breathtaking retreats, private islands, and boutique hotel sanctuaries.</p>
     <div class="hero-ctas">
-      <a href="#packages" style="text-decoration:none"><button class="cta-primary hoverable">Explore Packages <span>→</span></button></a>
-      <a href="flights.html" style="text-decoration:none"><button class="cta-secondary hoverable">Search Flights</button></a>
+      <a href="#packages" style="text-decoration:none"><button class="cta-primary hoverable">Curated Packages <span>→</span></button></a>
+      <a href="flights.html" style="text-decoration:none"><button class="cta-secondary hoverable">Bespoke Flights</button></a>
     </div>
     <div class="hero-stats">
-      <div class="stat-item"><div class="stat-n">500+</div><div class="stat-l">Destinations</div></div>
-      <div class="stat-item"><div class="stat-n">50K+</div><div class="stat-l">Travelers</div></div>
-      <div class="stat-item"><div class="stat-n">4.9★</div><div class="stat-l">Avg Rating</div></div>
-      <div class="stat-item"><div class="stat-n">24/7</div><div class="stat-l">Concierge</div></div>
+      <div class="stat-item"><div class="stat-n">120+</div><div class="stat-l">Private Islands</div></div>
+      <div class="stat-item"><div class="stat-n">15K+</div><div class="stat-l">Elite Travelers</div></div>
+      <div class="stat-item"><div class="stat-n">4.96★</div><div class="stat-l">Guest Rating</div></div>
+      <div class="stat-item"><div class="stat-n">24/7</div><div class="stat-l">Royal Desk</div></div>
     </div>
   </div>
   <div class="hero-right">
-    <img class="hero-img-main" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=90" alt="Bali travel">
+    <img class="hero-img-main" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1600&q=90" alt="Luxury Mediterranean Resort Overlooking Sea">
     <div class="hero-img-overlay"></div>
     <div class="hero-float-card hoverable">
-      <div class="hfc-label">Next Departure</div>
-      <div class="hfc-dest">Bali, Indonesia</div>
-      <div class="hfc-meta">✈ 14 seats remaining</div>
+      <div class="hfc-label">Next Escape</div>
+      <div class="hfc-dest">Amalfi Coast, Italy</div>
+      <div class="hfc-meta">✈ Elite slots remaining</div>
     </div>
     <div class="hero-float-card2 hoverable">
-      <div class="hfc2-label">Traveler Rating</div>
-      <div class="hfc2-val">4.9 / 5.0</div>
-      <div class="hfc2-sub">50,000+ happy guests</div>
+      <div class="hfc2-label">Advisor Quality</div>
+      <div class="hfc2-val">5.0 / 5.0</div>
+      <div class="hfc2-sub">100% verified review index</div>
     </div>
   </div>
   <div class="hero-scroll"><div class="scroll-track"></div>Scroll</div>

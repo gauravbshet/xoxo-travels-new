@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bespoke Inquiry — XOXO Luxury Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .contact-hero {
+    padding-top: 160px;
+    padding-bottom: 80px;
+    background: linear-gradient(180deg, var(--ink) 0%, #0c0e18 100%);
+    text-align: center;
+    color: var(--white);
+  }
+  .contact-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .contact-hero h1 em {
+    font-style: italic;
+  }
+  .contact-hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .contact-layout {
+    padding: 60px 5vw 80px;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .inquiry-form-section {
+    background: var(--cream2);
+    border: 1px solid rgba(212,175,55,0.15);
+    padding: 40px;
+    border-radius: 4px;
+  }
+  .inquiry-form-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .inquiry-form-section p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+  .form-field-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-field-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .form-field-group input, .form-field-group select, .form-field-group textarea {
+    padding: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: var(--white);
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-field-group input:focus, .form-field-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  /* Chatbot styles */
+  .chatbot-section {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 4px;
+    height: 600px;
+    background: var(--cream2);
+    overflow: hidden;
+  }
+  .chat-header {
+    background: var(--ink);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .chat-avatar-wrap {
+    position: relative;
+  }
+  .chat-avatar-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--gold);
+  }
+  .chat-status-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--green);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .chat-header-info {
+    color: var(--white);
+  }
+  .chat-header-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .chat-header-status {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+  .chat-messages-container {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.5);
+  }
+  .chat-bubble {
+    max-width: 80%;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .chat-bubble.bot {
+    background: var(--white);
+    color: var(--ink);
+    align-self: flex-start;
+    border-top-left-radius: 2px;
+    border: 1px solid rgba(212,175,55,0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+  }
+  .chat-bubble.user {
+    background: var(--ink);
+    color: var(--white);
+    align-self: flex-end;
+    border-top-right-radius: 2px;
+  }
+  .chat-bubble-typing {
+    background: var(--white);
+    align-self: flex-start;
+    border-radius: 12px;
+    border-top-left-radius: 2px;
+    padding: 12px 18px;
+    display: none;
+  }
+  .typing-dots {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    height: 15px;
+  }
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--muted);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+  }
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+  
+  @keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+  }
+  
+  .chat-input-bar {
+    padding: 16px;
+    background: var(--white);
+    border-top: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    gap: 10px;
+  }
+  .chat-input-bar input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    outline: none;
+  }
+  .chat-input-bar input:focus {
+    border-color: var(--gold);
+  }
+  .chat-send-btn {
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 0 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+  }
+  .chat-send-btn:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- MOCK APP NOTIFICATION CENTER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="packages.html" onclick="closeMobile()">Packages</a>
+  <a href="flights.html" onclick="closeMobile()">Flight Search</a>
+  <a href="flights.html#price-tracker" onclick="closeMobile()">Price Tracker</a>
+  <a href="partners.html" onclick="closeMobile()">Partner Hub</a>
+  <a href="about.html" onclick="closeMobile()">About Us</a>
+  <a href="reviews.html" onclick="closeMobile()">Reviews</a>
+  <a href="contact.html" onclick="closeMobile()" class="active">Contact</a>
+  <a href="#" onclick="openBookingsDrawer(); closeMobile()">My Bookings</a>
+  <a href="login.html" onclick="closeMobile()">Sign In</a>
+  <a href="admin.html" onclick="closeMobile()" style="color:var(--gold)">Admin Portal</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">XO<span>XO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="flights.html">Flight Search</a></li>
+    <li><a href="flights.html#price-tracker">Price Tracker</a></li>
+    <li><a href="partners.html">Partner Hub</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline hoverable" onclick="openBookingsDrawer()" style="border-color:var(--gold);color:var(--gold)">My Bookings</button>
+    <button class="btn-outline hoverable" onclick="location.href='login.html'">Sign In</button>
+    <button class="btn-gold" onclick="location.href='contact.html'">Inquire</button>
+  </div>
+  <button class="menu-btn hoverable" id="menuBtn" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="contact-hero">
+  <div class="hero-eyebrow" style="justify-content:center"><div class="eyebrow-line"></div><span class="eyebrow-text">Bespoke Inquiry Desk</span></div>
+  <h1>Contact <em>Concierge</em></h1>
+  <p>Submit your travel details and architectural preferences. Our experts will outline a customized luxury proposal for your signature approval.</p>
+</div>
+
+<!-- LAYOUT -->
+<section class="contact-layout">
+  <!-- INQUIRY FORM -->
+  <div class="inquiry-form-section">
+    <h2>Trip Inquiry Desk</h2>
+    <p>Describe your dream vacation below. Your dedicated concierge manager will construct a tailored proposal within 12 hours.</p>
+    
+    <form id="inquiry-form" onsubmit="submitInquiry(event)">
+      <div class="form-row-2">
+        <div class="form-field-group">
+          <label for="inq-name">Your Full Name</label>
+          <input type="text" id="inq-name" placeholder="John Doe" required>
+        </div>
+        <div class="form-field-group">
+          <label for="inq-email">Email Address</label>
+          <input type="email" id="inq-email" placeholder="john.doe@email.com" required>
+        </div>
+      </div>
+      
+      <div class="form-row-2">
+        <div class="form-field-group">
+          <label for="inq-destination">Target Destination</label>
+          <input type="text" id="inq-destination" placeholder="e.g. Bali, Paris, Swiss Alps" required>
+        </div>
+        <div class="form-field-group">
+          <label for="inq-date">Intended Date</label>
+          <input type="date" id="inq-date" required>
+        </div>
+      </div>
+      
+      <div class="form-field-group">
+        <label for="inq-budget">Estimated Budget (USD)</label>
+        <select id="inq-budget" required>
+          <option value="2500">$2,500 - $5,000</option>
+          <option value="5000">$5,000 - $10,000</option>
+          <option value="10000">$10,000 - $20,000</option>
+          <option value="20000">$20,000+ Luxury Tier</option>
+        </select>
+      </div>
+      
+      <div class="form-field-group">
+        <label for="inq-requests">Special Requests / Experience Vision</label>
+        <textarea id="inq-requests" rows="5" placeholder="Specify food preferences, private guide needs, flight class choice, villa swimming pools, or sunset reservations..." required></textarea>
+      </div>
+      
+      <button class="btn-gold hoverable" type="submit" style="width:100%;justify-content:center;margin-top:10px">Submit Bespoke Request</button>
+    </form>
+  </div>
+  
+  <!-- CHATBOT -->
+  <div class="chatbot-section">
+    <div class="chat-header">
+      <div class="chat-avatar-wrap">
+        <img class="chat-avatar-img" id="advisor-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150" alt="Concierge Advisor">
+        <div class="chat-status-dot"></div>
+      </div>
+      <div class="chat-header-info">
+        <div class="chat-header-name" id="advisor-name">Antoinette Laurent</div>
+        <div class="chat-header-status">Live Luxury Advisor</div>
+      </div>
+    </div>
+    
+    <div class="chat-messages-container" id="chat-messages">
+      <!-- Welcome message -->
+      <div class="chat-bubble bot" id="bot-welcome-msg">
+        Hello! I am Antoinette Laurent, your European Travel Director. How can I assist you with your upcoming journey?
+      </div>
+      
+      <!-- Typing bubble -->
+      <div class="chat-bubble-typing" id="chat-typing">
+        <div class="typing-dots">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input-field" placeholder="Ask about flights, guides, villas..." onkeypress="handleChatEnter(event)">
+      <button class="chat-send-btn hoverable" onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+</section>
+
+<!-- MY BOOKINGS DRAWER -->
+<div class="modal-overlay" id="bookingsDrawer" style="justify-content:flex-end">
+  <div class="modal-content" style="max-width:480px;height:100vh;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px;overflow:hidden">
+    <button class="modal-close hoverable" onclick="closeBookingsDrawer()">&times;</button>
+    <div class="pm-name" style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px">My Bookings</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px">Manage and cancel your active itineraries</p>
+    <div id="drawer-bookings-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding-right:5px">
+      <!-- Bookings list -->
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+// Parse expert parameter from URL
+window.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const expert = urlParams.get('expert');
+  
+  const welcomeMsg = document.getElementById('bot-welcome-msg');
+  const avatar = document.getElementById('advisor-avatar');
+  const name = document.getElementById('advisor-name');
+  
+  if (expert === 'Hiroshi') {
+    name.innerText = "Hiroshi Tanaka";
+    avatar.src = "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150";
+    welcomeMsg.innerText = "Konnichiwa! I am Hiroshi Tanaka, your Asian Curations expert. How can I assist you with your travels to Tokyo, Kyoto, or Bali today?";
+  } else if (expert === 'Elena') {
+    name.innerText = "Elena Moretti";
+    avatar.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150";
+    welcomeMsg.innerText = "Hello! I am Elena Moretti, your Mediterranean Specialist. Are we looking to chart a private yacht in Greece or book an Amalfi villa?";
+  }
+});
+
+async function submitInquiry(event) {
+  event.preventDefault();
+  
+  const name = document.getElementById('inq-name').value.trim();
+  const email = document.getElementById('inq-email').value.trim();
+  const destination = document.getElementById('inq-destination').value.trim();
+  const date = document.getElementById('inq-date').value;
+  const budget = parseInt(document.getElementById('inq-budget').value);
+  const requests = document.getElementById('inq-requests').value.trim();
+  
+  const payload = { name, email, destination, date, budget, requests };
+  
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/inquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    
+    if (res.ok) {
+      showBannerNotification("Inquiry Registered", "Your bespoke request has been sent to our expert advisor circle.");
+      document.getElementById('inquiry-form').reset();
+    } else {
+      alert("Error submitting inquiry. Please check details.");
+    }
+  } catch (err) {
+    console.error('Error submitting inquiry:', err);
+    alert("Could not connect to database server to register inquiry.");
+  }
+}
+
+function handleChatEnter(event) {
+  if (event.key === 'Enter') {
+    sendChatMessage();
+  }
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chat-input-field');
+  const text = input.value.trim();
+  if (!text) return;
+  
+  input.value = '';
+  
+  const container = document.getElementById('chat-messages');
+  const userBubble = document.createElement('div');
+  userBubble.className = 'chat-bubble user';
+  userBubble.innerText = text;
+  
+  // Insert before typing indicator
+  const typing = document.getElementById('chat-typing');
+  container.insertBefore(userBubble, typing);
+  container.scrollTop = container.scrollHeight;
+  
+  // Show typing indicator
+  typing.style.display = 'block';
+  container.scrollTop = container.scrollHeight;
+  
+  // Generate simulated response
+  setTimeout(() => {
+    typing.style.display = 'none';
+    
+    const botBubble = document.createElement('div');
+    botBubble.className = 'chat-bubble bot';
+    botBubble.innerText = getBotResponse(text);
+    
+    container.insertBefore(botBubble, typing);
+    container.scrollTop = container.scrollHeight;
+  }, 1500 + Math.random() * 1000);
+}
+
+function getBotResponse(input) {
+  const lower = input.toLowerCase();
+  
+  if (lower.includes('flight') || lower.includes('fare') || lower.includes('ticket')) {
+    return "We arrange Business and First class flights on Emirates, Delta, and Singapore Airlines. You can also monitor active flight fares using our Flight Search portal!";
+  }
+  if (lower.includes('bali') || lower.includes('indonesia')) {
+    return "Bali is breathtaking. I recommend our Tropical Bliss package, which features private villa rentals in Ubud, guided temple tours, and sea-view resorts in Uluwatu.";
+  }
+  if (lower.includes('paris') || lower.includes('france') || lower.includes('romantic')) {
+    return "Our Paris Romace itinerary includes a sunset cruise on the Seine, tickets to a private Louvre collection viewing, and accommodations at the Ritz-Carlton.";
+  }
+  if (lower.includes('tokyo') || lower.includes('japan') || lower.includes('kyoto')) {
+    return "For Japan, we offer bullet train routing, private culinary guides, and stays at boutique ryokans. Let me know if you would like me to draft an itinerary!";
+  }
+  if (lower.includes('hotel') || lower.includes('stay') || lower.includes('resort')) {
+    return "We have contracted rates at Ritz-Carlton Paris, Park Hyatt Tokyo, and Aman Venice. Each booking includes breakfast and complimentary room upgrades when available.";
+  }
+  if (lower.includes('price') || lower.includes('cost') || lower.includes('budget')) {
+    return "Our curated packages start from $1,299 per person, which includes premium hotel stays, flight arrangements, and guided excursions. Let me know your target budget range!";
+  }
+  
+  const genericReplies = [
+    "That sounds wonderful. I can design a custom luxury proposal around those details. Have you registered an inquiry through our form yet?",
+    "Indeed! Our local experts can arrange private escorts, skip-the-line passes, and table reservations for you. What dates are you looking at?",
+    "Fascinating. I am sharing these thoughts with our travel team so we can include it in your custom itinerary concept.",
+    "Excellent question! Let me check availability with our boutique partners and get back to you by email."
+  ];
+  
+  return genericReplies[Math.floor(Math.random() * genericReplies.length)];
+}
+</script>
+</body>
+</html>

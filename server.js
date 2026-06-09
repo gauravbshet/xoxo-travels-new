@@ -13,6 +13,117 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
+// --- ADMIN SESSION STORES & AUTHENTICATION MIDDLEWARE ---
+const activeAdminTokens = new Set();
+
+function requireAdminAuth(req, res, next) {
+  const token = req.headers['authorization'];
+  if (!token || !activeAdminTokens.has(token)) {
+    return res.status(401).json({ error: 'Unauthorized. Admin access required.' });
+  }
+  next();
+}
+
+app.post('/api/admin/login', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    if (!username || !password) {
+      return res.status(400).json({ error: 'Username and password are required.' });
+    }
+    const user = await db.getUserByUsername(username);
+    if (!user || user.password !== password || user.role !== 'admin') {
+      return res.status(401).json({ error: 'Invalid admin credentials.' });
+    }
+    const token = `admin-token-${Date.now()}-${Math.random().toString(36).substring(2)}`;
+    activeAdminTokens.add(token);
+    res.json({
+      success: true,
+      token,
+      user: {
+        username: user.username,
+        email: user.email,
+        avatar: user.avatar
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Protect administrative endpoints
+app.use('/api/bookings', (req, res, next) => {
+  if (req.method === 'GET' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/bus-bookings', (req, res, next) => {
+  if (req.method === 'GET' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/hotel-bookings', (req, res, next) => {
+  if (req.method === 'GET' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/train-bookings', (req, res, next) => {
+  if (req.method === 'GET' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/flights', (req, res, next) => {
+  if (req.method === 'POST' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/buses', (req, res, next) => {
+  if (req.method === 'POST' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/trains', (req, res, next) => {
+  if (req.method === 'POST' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/hotels', (req, res, next) => {
+  if (req.method === 'POST' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/explore/places', (req, res, next) => {
+  if (req.method === 'POST' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/explore/restaurants', (req, res, next) => {
+  if (req.method === 'POST' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/packages', (req, res, next) => {
+  if (req.method === 'POST' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+app.use('/api/inquiries', (req, res, next) => {
+  if (req.method === 'GET' || req.method === 'DELETE') {
+    return requireAdminAuth(req, res, next);
+  }
+  next();
+});
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
@@ -434,6 +545,137 @@ app.delete('/api/explore/restaurants/:id', async (req, res) => {
   try {
     await db.deleteExploreRestaurant(Number(req.params.id));
     res.json({ success: true, message: 'Restaurant deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// --- NEW LUXURY PORTAL ENDPOINTS ---
+
+// Packages
+app.get('/api/packages', async (req, res) => {
+  try {
+    const pkgs = await db.getDbPackages();
+    res.json(pkgs);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/packages', async (req, res) => {
+  try {
+    const result = await db.insertPackage(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Package added successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/packages/:id', async (req, res) => {
+  try {
+    await db.deletePackage(Number(req.params.id));
+    res.json({ success: true, message: 'Package deleted successfully.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Reviews
+app.get('/api/reviews', async (req, res) => {
+  try {
+    const reviews = await db.getDbReviews();
+    res.json(reviews);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/reviews', async (req, res) => {
+  try {
+    const result = await db.insertReview(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Review added successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Inquiries
+app.get('/api/inquiries', async (req, res) => {
+  try {
+    const inquiries = await db.getInquiries();
+    res.json(inquiries);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/inquiries', async (req, res) => {
+  try {
+    const result = await db.insertInquiry(req.body);
+    res.status(201).json({ id: result.lastID, message: 'Inquiry submitted successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/inquiries/:id', async (req, res) => {
+  try {
+    await db.deleteInquiry(Number(req.params.id));
+    res.json({ success: true, message: 'Inquiry deleted successfully.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// User Authentication Endpoints (NEW)
+app.post('/api/register', async (req, res) => {
+  try {
+    const { username, password, email, avatar } = req.body;
+    if (!username || !password || !email) {
+      return res.status(400).json({ error: 'Username, password, and email are required.' });
+    }
+    
+    // Check if user already exists
+    const existing = await db.getUserByUsername(username);
+    if (existing) {
+      return res.status(409).json({ error: 'Username is already taken.' });
+    }
+    
+    const randomAvatars = [
+      'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150',
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'
+    ];
+    const userAvatar = avatar || randomAvatars[Math.floor(Math.random() * randomAvatars.length)];
+    
+    await db.insertUser({ username, password, email, avatar: userAvatar });
+    res.status(201).json({ message: 'User registered successfully!' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/login', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    if (!username || !password) {
+      return res.status(400).json({ error: 'Username and password are required.' });
+    }
+    
+    const user = await db.getUserByUsername(username);
+    if (!user || user.password !== password) {
+      return res.status(401).json({ error: 'Invalid username or password.' });
+    }
+    
+    res.json({
+      success: true,
+      user: {
+        username: user.username,
+        email: user.email,
+        avatar: user.avatar
+      }
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

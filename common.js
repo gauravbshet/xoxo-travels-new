@@ -652,4 +652,99 @@ window.addEventListener('DOMContentLoaded', () => {
       showBannerNotification(this.textContent === '♥' ? "Saved to Wishlist" : "Removed from Wishlist", "Itinerary saved to your user profile.");
     });
   });
+
+  // User session initialization
+  checkUserSession();
 });
+
+/* USER SESSION MANAGEMENT (NEW) */
+function checkUserSession() {
+  const userStr = localStorage.getItem('currentUser');
+  if (!userStr) return;
+  
+  try {
+    const user = JSON.parse(userStr);
+    
+    // 1. Desktop Nav Update
+    const navActions = document.querySelector('.nav-actions');
+    if (navActions) {
+      // Find "Sign In" button or any button redirecting to login.html
+      const buttons = Array.from(navActions.querySelectorAll('button'));
+      const signInBtn = buttons.find(b => b.textContent.trim().toLowerCase() === 'sign in' || b.getAttribute('onclick') && b.getAttribute('onclick').includes('login.html'));
+      if (signInBtn) {
+        // Create user profile pill dropdown
+        const profilePill = document.createElement('div');
+        profilePill.className = 'user-profile-pill hoverable';
+        profilePill.innerHTML = `
+          <img src="${user.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'}" class="nav-avatar">
+          <span>${user.username}</span>
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <a href="#" onclick="openBookingsDrawer(); event.stopPropagation()">My Bookings</a>
+            <a href="#" onclick="logoutUser(); event.stopPropagation()" style="color:var(--rose)">Sign Out</a>
+          </div>
+        `;
+        
+        profilePill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const menu = document.getElementById('userDropdownMenu');
+          if (menu) menu.classList.toggle('active');
+        });
+        
+        // Close dropdown on click outside
+        document.addEventListener('click', () => {
+          const menu = document.getElementById('userDropdownMenu');
+          if (menu) menu.classList.remove('active');
+        });
+        
+        signInBtn.parentNode.replaceChild(profilePill, signInBtn);
+      }
+    }
+    
+    // 2. Mobile Menu Update
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenu) {
+      const mobileLinks = Array.from(mobileMenu.querySelectorAll('a'));
+      const signInLink = mobileLinks.find(a => a.textContent.trim().toLowerCase() === 'sign in' || a.getAttribute('href') === 'login.html');
+      if (signInLink) {
+        signInLink.textContent = `Sign Out (${user.username})`;
+        signInLink.style.color = 'var(--rose)';
+        signInLink.setAttribute('href', '#');
+        signInLink.removeAttribute('onclick');
+        signInLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          logoutUser();
+        });
+      }
+    }
+    
+    // 3. Pre-fill Booking Modals
+    prefillBookingForms(user);
+    
+  } catch (err) {
+    console.error('Error parsing user session:', err);
+  }
+}
+
+function logoutUser() {
+  localStorage.removeItem('currentUser');
+  showBannerNotification("Signed Out", "You have successfully signed out.");
+  setTimeout(() => {
+    location.href = 'index.html';
+  }, 800);
+}
+
+function prefillBookingForms(user) {
+  const fnameInput = document.getElementById('bm-fname');
+  const lnameInput = document.getElementById('bm-lname');
+  const emailInput = document.getElementById('bm-email');
+  
+  if (fnameInput && !fnameInput.value) fnameInput.value = user.username;
+  if (lnameInput && !lnameInput.value) lnameInput.value = 'Guest';
+  if (emailInput && !emailInput.value) emailInput.value = user.email || 'traveler@luxury.com';
+  
+  // Custom checkout / cancellation search inputs pre-filling
+  const paxNameInput = document.getElementById('passengerName');
+  const paxEmailInput = document.getElementById('passengerEmail');
+  if (paxNameInput && !paxNameInput.value) paxNameInput.value = user.username;
+  if (paxEmailInput && !paxEmailInput.value) paxEmailInput.value = user.email || 'traveler@luxury.com';
+}
